@@ -1,0 +1,29 @@
+{
+  "impact": {
+    "overall_impact": "UNKNOWN",
+    "safe_to_trade": true,
+    "reason": "Failed to analyze news via AI."
+  },
+  "sentiment": {
+    "sentiment": "NEUTRAL",
+    "score": 50
+  },
+  "headlines": [
+    {
+      "title": "A generational buying opportunity has opened up for U.S. tech stocks, says Goldman Sachs - MarketWatch"
+    },
+    {
+      "title": "How Bill Phillips used flowing water to model the economy : Planet Money - NPR"
+    },
+    {
+      "title": "European Gas Futures Jump 3% as Trump's Iran Strike Deadline Nears - OilPrice.com"
+    },
+    {
+      "title": "Doritos at $7 a Bag Ended Up Costing PepsiCo Billions - Bloomberg.com"
+    },
+    {
+      "title": "Beer cans, helium balloons and mortgages: An unexpected mix of things affected by the war - NPR"
+    }
+  ],
+  "updated": "2026-04-08 17:19:58"
+}

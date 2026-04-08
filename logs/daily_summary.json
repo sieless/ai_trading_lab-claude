@@ -1,0 +1,11 @@
+{
+  "date": "2026-04-08",
+  "trading_month": 1,
+  "target_percent": 50,
+  "starting_balance": 10000,
+  "current_balance": 10527.3,
+  "profit_today": 0.0,
+  "progress_percent": 10.5,
+  "trades_today": 0,
+  "target_hit": false
+}

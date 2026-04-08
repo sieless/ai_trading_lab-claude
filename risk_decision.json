@@ -1,0 +1,16 @@
+{
+  "approved": false,
+  "signal": {
+    "signal": "SELL",
+    "reason": "The MACD indicator shows a bearish crossover, signaling a loss of immediate upward momentum. Price is near the recent high and approaching the upper Bollinger Band, suggesting potential short-term overextension and a high probability of a quick pullback. For aggressive M1 scalping, these immediate momentum and volatility indicators take precedence over the broader trend.",
+    "confidence": 65,
+    "entry": 1.15789,
+    "stop_loss": 1.16021,
+    "take_profit": 1.15589,
+    "burst_count": 1,
+    "symbol": "EURUSD.0"
+  },
+  "lot_size": 0,
+  "reason": "Take profit closer than stop loss - bad risk/reward",
+  "time": "2026-04-07 17:51:34"
+}

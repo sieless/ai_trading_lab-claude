@@ -1,0 +1,22 @@
+{
+  "reflection": "Recent Win Rate is 100.0%. Total PnL: $556.43. System is performing very well. Strategy is aligned with current market conditions. ",
+  "stats": {
+    "total_trades": 4,
+    "win_rate": 100.0,
+    "total_profit": 556.43,
+    "worst_symbol": null,
+    "symbol_stats": {
+      "Volatility 75 Index.0": {
+        "trades": 1,
+        "wins": 1,
+        "profit": 271.54
+      },
+      "Boom 1000 Index.0": {
+        "trades": 3,
+        "wins": 3,
+        "profit": 284.89
+      }
+    }
+  },
+  "updated": "2026-04-08 17:20:03"
+}
