@@ -2,125 +2,125 @@
   "prices": {
     "Volatility 10 (1s) Index.0": {
       "name": "Volatility 10 (1s) Index",
-      "price": 9951.32,
+      "price": 9951.47,
       "ws_code": "1HZ10V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Volatility 15 (1s) Index.0": {
       "name": "Volatility 15 (1s) Index",
-      "price": 12674.55,
+      "price": 12672.88,
       "ws_code": "1HZ15V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Volatility 50 (1s) Index.0": {
       "name": "Volatility 50 (1s) Index",
-      "price": 301161.87,
+      "price": 301205.05,
       "ws_code": "1HZ50V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Volatility 25 (1s) Index.0": {
       "name": "Volatility 25 (1s) Index",
-      "price": 838901.27,
+      "price": 838925.81,
       "ws_code": "1HZ25V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Volatility 25 Index.0": {
       "name": "Volatility 25 Index",
-      "price": 3194.161,
+      "price": 3194.485,
       "ws_code": "R_25",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:28"
     },
     "Volatility 10 Index.0": {
       "name": "Volatility 10 Index",
-      "price": 5012.199,
+      "price": 5011.779,
       "ws_code": "R_10",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:28"
     },
     "Volatility 50 Index.0": {
       "name": "Volatility 50 Index",
-      "price": 87.3631,
+      "price": 87.3471,
       "ws_code": "R_50",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:28"
     },
     "Volatility 100 Index.0": {
       "name": "Volatility 100 Index",
-      "price": 662.67,
+      "price": 662.55,
       "ws_code": "R_100",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:28"
     },
     "Volatility 30 (1s) Index.0": {
       "name": "Volatility 30 (1s) Index",
-      "price": 6364.64,
+      "price": 6365.365,
       "ws_code": "1HZ30V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Volatility 90 (1s) Index.0": {
       "name": "Volatility 90 (1s) Index",
-      "price": 11804.52,
+      "price": 11795.129,
       "ws_code": "1HZ90V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Volatility 75 Index.0": {
       "name": "Volatility 75 Index",
-      "price": 31983.7276,
+      "price": 31989.6244,
       "ws_code": "R_75",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:28"
     },
     "Volatility 75 (1s) Index.0": {
       "name": "Volatility 75 (1s) Index",
-      "price": 4828.87,
+      "price": 4830.68,
       "ws_code": "1HZ75V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Volatility 100 (1s) Index.0": {
       "name": "Volatility 100 (1s) Index",
-      "price": 1258.57,
+      "price": 1258.78,
       "ws_code": "1HZ100V",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Crash 500 Index.0": {
       "name": "Crash 500 Index",
-      "price": 3481.29,
+      "price": 3481.357,
       "ws_code": "CRASH500",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Boom 1000 Index.0": {
       "name": "Boom 1000 Index",
-      "price": 14331.32,
+      "price": 14331.174,
       "ws_code": "BOOM1000",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Crash 1000 Index.0": {
       "name": "Crash 1000 Index",
-      "price": 5768.199,
+      "price": 5768.234,
       "ws_code": "CRASH1000",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Crash 150 Index.0": {
       "name": "Crash 150 Index",
-      "price": 10398.88631,
+      "price": 10398.93228,
       "ws_code": "CRASH150N",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Boom 300 Index.0": {
       "name": "Boom 300 Index",
-      "price": 1172.856,
+      "price": 1172.789,
       "ws_code": "BOOM300N",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Boom 50 Index.0": {
       "name": "Boom 50 Index",
-      "price": 103454.634,
+      "price": 103453.859,
       "ws_code": "BOOM50",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     },
     "Boom 500 Index.0": {
       "name": "Boom 500 Index",
-      "price": 5360.447,
+      "price": 5360.379,
       "ws_code": "BOOM500",
-      "time": "2026-04-08 17:50:20"
+      "time": "2026-04-08 17:50:29"
     }
   },
   "connected": true,
-  "updated": "2026-04-08 17:50:20"
+  "updated": "2026-04-08 17:50:29"
 }
