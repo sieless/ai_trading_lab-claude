@@ -1,10 +1,5 @@
 [
   {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:27:53"
-  },
-  {
     "agent": "DataAgent",
     "message": "Prices updated: EURUSD: 1.1702, GBPUSD: 1.34561, USDJPY: 158.254, XAUUSD: 4770.53 | 8 synthetic live",
     "time": "2026-04-08 17:28:45"
@@ -248,5 +243,10 @@
     "agent": "DerivAgent",
     "message": "Deriv: 20 synthetic symbols live",
     "time": "2026-04-08 17:52:04"
+  },
+  {
+    "agent": "DerivAgent",
+    "message": "Deriv: 20 synthetic symbols live",
+    "time": "2026-04-08 17:52:29"
   }
 ]
