@@ -406,6 +406,9 @@ def _get_default_dashboard_html():
 @app.on_event("startup")
 def startup_event():
     """Initialize database connections on startup."""
+    if os.getenv("VERCEL") == "1":
+        print("[DASHBOARD] Vercel runtime detected; skipping local database initialization")
+        return
     # Ensure databases are initialized
     from state_manager import initialize_all
     initialize_all()
