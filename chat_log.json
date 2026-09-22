@@ -2,11 +2,6 @@
   {
     "agent": "DataAgent",
     "message": "WARNING: Could not fetch prices from MetaTrader",
-    "time": "2026-09-22 09:50:18"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "WARNING: Could not fetch prices from MetaTrader",
     "time": "2026-09-22 09:51:18"
   },
   {
@@ -248,5 +243,10 @@
     "agent": "DataAgent",
     "message": "WARNING: Could not fetch prices from MetaTrader",
     "time": "2026-09-22 10:28:31"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:29:31"
   }
 ]
