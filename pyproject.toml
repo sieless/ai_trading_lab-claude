@@ -1,2 +1,13 @@
+[project]
+name = "agi-trading-lab"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+	"fastapi>=0.115.0",
+	"filelock>=3.13.0",
+	"python-dotenv>=1.0.0",
+	"uvicorn>=0.30.0",
+]
+
 [tool.vercel]
 entrypoint = "dashboard.app:app"
