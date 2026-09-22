@@ -2,26 +2,6 @@
   {
     "agent": "DataAgent",
     "message": "WARNING: Could not fetch prices from MetaTrader",
-    "time": "2026-09-22 09:51:18"
-  },
-  {
-    "agent": "MetaEvaluator",
-    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
-    "time": "2026-09-22 09:51:52"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "WARNING: Could not fetch prices from MetaTrader",
-    "time": "2026-09-22 09:52:20"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "WARNING: Could not fetch prices from MetaTrader",
-    "time": "2026-09-22 09:53:21"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "WARNING: Could not fetch prices from MetaTrader",
     "time": "2026-09-22 09:54:21"
   },
   {
@@ -248,5 +228,25 @@
     "agent": "DataAgent",
     "message": "WARNING: Could not fetch prices from MetaTrader",
     "time": "2026-09-22 10:29:31"
+  },
+  {
+    "agent": "FearGreedAgent",
+    "message": "Fear and Greed: 78/100 (Extreme Greed) | Sentiment: EXTREME_GREED | Crypto bias: CAUTION_OVERHEATED | Lot adjust: 0.8x",
+    "time": "2026-09-22 10:30:23"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:30:31"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:31:31"
+  },
+  {
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 10:31:56"
   }
 ]

@@ -3,7 +3,7 @@
     "value": 78,
     "label": "Extreme Greed",
     "timestamp": "1790035200",
-    "fetched_at": "2026-09-22 10:20:20"
+    "fetched_at": "2026-09-22 10:30:23"
   },
   "interpretation": {
     "sentiment": "EXTREME_GREED",
@@ -12,5 +12,5 @@
     "guidance": "Extreme greed - markets overheated, avoid buying tops, watch for reversal",
     "lot_adjustment": 0.8
   },
-  "updated": "2026-09-22 10:20:20"
+  "updated": "2026-09-22 10:30:23"
 }
