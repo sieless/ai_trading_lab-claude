@@ -9,9 +9,14 @@
 import requests
 import json
 import time
+import os
 from datetime import datetime
+from filelock import FileLock
 from config import CHAT_LOG
+from state_manager import heartbeat
+from logging_setup import setup_logger, start_health_server
 
+logger = setup_logger("FearGreedAgent")
 
 FEAR_GREED_FILE = "fear_greed_data.json"
 
@@ -49,7 +54,7 @@ def fetch_fear_greed():
             return None
 
     except Exception as e:
-        print(f"  Fear and Greed fetch error: {e}")
+        logger.error(f"Fear and Greed fetch error: {e}")
         return None
 
 
@@ -125,22 +130,30 @@ def read_fear_greed_data():
 
 def read_chat():
     try:
-        with open(CHAT_LOG, "r") as f:
-            return json.load(f)
+        with FileLock(f"{CHAT_LOG}.lock", timeout=5):
+            with open(CHAT_LOG, "r") as f:
+                return json.load(f)
     except:
         return []
 
 
 def post_to_chat(message):
-    chat = read_chat()
-    chat.append({
-        "agent":   "FearGreedAgent",
-        "message": message,
-        "time":    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    })
-    chat = chat[-50:]
-    with open(CHAT_LOG, "w") as f:
-        json.dump(chat, f, indent=2)
+    try:
+        with FileLock(f"{CHAT_LOG}.lock", timeout=5):
+            try:
+                with open(CHAT_LOG, "r") as f:
+                    chat = json.load(f)
+            except (FileNotFoundError, json.JSONDecodeError):
+                chat = []
+            chat.append({
+                "agent":   "FearGreedAgent",
+                "message": message,
+                "time":    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            })
+            with open(CHAT_LOG, "w") as f:
+                json.dump(chat[-50:], f, indent=2)
+    except:
+        pass
 
 
 def display_gauge(value):
@@ -152,72 +165,69 @@ def display_gauge(value):
 
 
 def run():
-    print("=" * 55)
-    print("FEAR AND GREED AGENT STARTED")
-    print("Crypto market sentiment - updates every 10 minutes")
-    print("Source: alternative.me/crypto/fear-and-greed-index")
-    print("=" * 55)
-    print("Press CTRL+C to stop")
-    print()
+    logger.info("FearGreedAgent started")
+    start_health_server("FearGreedAgent", 8087)
+
+    _last_hb = 0
+    _last_fetch = 0
+    FETCH_INTERVAL = 600  # 10 minutes between updates
 
     while True:
         try:
-            print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                  f"Fetching Fear and Greed Index...")
+            now = time.time()
+            if now - _last_hb >= 30:
+                heartbeat("FearGreedAgent", pid=os.getpid())
+                _last_hb = now
 
-            fg_data = fetch_fear_greed()
+            if now - _last_fetch >= FETCH_INTERVAL:
+                logger.info("Fetching Fear and Greed Index...")
+                fg_data = fetch_fear_greed()
 
-            if fg_data:
-                value          = fg_data["value"]
-                label          = fg_data["label"]
-                interpretation = interpret_sentiment(value)
+                if fg_data:
+                    value          = fg_data["value"]
+                    label          = fg_data["label"]
+                    interpretation = interpret_sentiment(value)
 
-                save_fear_greed_data(fg_data, interpretation)
+                    save_fear_greed_data(fg_data, interpretation)
 
-                print(f"  Index:       {display_gauge(value)}")
-                print(f"  Label:       {label}")
-                print(f"  Sentiment:   {interpretation['sentiment']}")
-                print(f"  Crypto Bias: {interpretation['crypto_bias']}")
-                print(f"  Risk Level:  {interpretation['risk_level']}")
-                print(f"  Lot Adjust:  {interpretation['lot_adjustment']}x")
-                print(f"  Guidance:    {interpretation['guidance']}")
-                print()
+                    logger.info(f"Index: {display_gauge(value)}")
+                    logger.info(f"Label: {label}")
+                    logger.info(f"Sentiment: {interpretation['sentiment']}")
+                    logger.info(f"Crypto Bias: {interpretation['crypto_bias']}")
+                    logger.info(f"Risk Level: {interpretation['risk_level']}")
+                    logger.info(f"Lot Adjust: {interpretation['lot_adjustment']}x")
+                    logger.info(f"Guidance: {interpretation['guidance']}")
 
-                post_to_chat(
-                    f"Fear and Greed: {value}/100 ({label}) | "
-                    f"Sentiment: {interpretation['sentiment']} | "
-                    f"Crypto bias: {interpretation['crypto_bias']} | "
-                    f"Lot adjust: {interpretation['lot_adjustment']}x"
-                )
+                    post_to_chat(
+                        f"Fear and Greed: {value}/100 ({label}) | "
+                        f"Sentiment: {interpretation['sentiment']} | "
+                        f"Crypto bias: {interpretation['crypto_bias']} | "
+                        f"Lot adjust: {interpretation['lot_adjustment']}x"
+                    )
+                else:
+                    logger.info("Could not fetch index - using neutral")
+                    neutral = {
+                        "fear_greed": {
+                            "value":      50,
+                            "label":      "Neutral",
+                            "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                        },
+                        "interpretation": interpret_sentiment(50),
+                        "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                    }
+                    with open(FEAR_GREED_FILE, "w") as f:
+                        json.dump(neutral, f, indent=2)
 
-            else:
-                print(f"  Could not fetch index - using neutral")
-                print()
+                _last_fetch = now
 
-                # Save neutral data so system does not crash
-                neutral = {
-                    "fear_greed": {
-                        "value":      50,
-                        "label":      "Neutral",
-                        "fetched_at": datetime.now().strftime(
-                            "%Y-%m-%d %H:%M:%S")
-                    },
-                    "interpretation": interpret_sentiment(50),
-                    "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                }
-                with open(FEAR_GREED_FILE, "w") as f:
-                    json.dump(neutral, f, indent=2)
-
-            print(f"  Next update in 10 minutes...")
-            print()
-            time.sleep(600)
+            time.sleep(10)
 
         except KeyboardInterrupt:
-            print("\nFear and Greed Agent stopped")
+            logger.info("FearGreedAgent stopped")
             break
         except Exception as e:
-            print(f"Error: {e}")
-            time.sleep(60)
+            logger.error(f"Error: {e}")
+            time.sleep(10)
 
 
 import traceback

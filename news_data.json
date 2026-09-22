@@ -1,29 +1,29 @@
 {
   "impact": {
-    "overall_impact": "UNKNOWN",
+    "overall_impact": "LOW",
     "safe_to_trade": true,
-    "reason": "Failed to analyze news via AI."
+    "reason": "Rule-based: 0 bullish / 2 bearish signals"
   },
   "sentiment": {
     "sentiment": "NEUTRAL",
-    "score": 50
+    "score": 40
   },
   "headlines": [
     {
-      "title": "A generational buying opportunity has opened up for U.S. tech stocks, says Goldman Sachs - MarketWatch"
+      "title": "Fast-food giant cancels breakfast at hundreds of locations - thestreet.com"
     },
     {
-      "title": "How Bill Phillips used flowing water to model the economy : Planet Money - NPR"
+      "title": "Stock futures rise slightly after Dow posts third straight losing week: Live updates - CNBC"
     },
     {
-      "title": "European Gas Futures Jump 3% as Trump's Iran Strike Deadline Nears - OilPrice.com"
+      "title": "See the 10-Year Treasury Yield\u2019s Wild Ride on the Road to 5% - wsj.com"
     },
     {
-      "title": "Doritos at $7 a Bag Ended Up Costing PepsiCo Billions - Bloomberg.com"
+      "title": "Nvidia boss rejects AI extinction fears as 'doomsday narratives' - BBC"
     },
     {
-      "title": "Beer cans, helium balloons and mortgages: An unexpected mix of things affected by the war - NPR"
+      "title": "A Shortage of Oil Tankers Is Threatening to Keep Gas Prices High - wsj.com"
     }
   ],
-  "updated": "2026-04-08 17:19:58"
+  "updated": "2026-09-22 09:36:09"
 }

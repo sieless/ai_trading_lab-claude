@@ -1,9 +1,15 @@
 import json
 import time
+import os
 import threading
 import websocket
 from datetime import datetime
+from filelock import FileLock
 from config import CHAT_LOG, DERIV_API_TOKEN
+from state_manager import heartbeat
+from logging_setup import setup_logger, start_health_server
+
+logger = setup_logger("DerivAgent")
 
 DERIV_WS_URL    = "wss://ws.binaryws.com/websockets/v3?app_id=1089"
 DERIV_DATA_FILE = "deriv_data.json"
@@ -83,22 +89,30 @@ def save_deriv_data():
 
 def read_chat():
     try:
-        with open(CHAT_LOG, "r") as f:
-            return json.load(f)
+        with FileLock(f"{CHAT_LOG}.lock", timeout=5):
+            with open(CHAT_LOG, "r") as f:
+                return json.load(f)
     except:
         return []
 
 
 def post_to_chat(message):
-    chat = read_chat()
-    chat.append({
-        "agent":   "DerivAgent",
-        "message": message,
-        "time":    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    })
-    chat = chat[-50:]
-    with open(CHAT_LOG, "w") as f:
-        json.dump(chat, f, indent=2)
+    try:
+        with FileLock(f"{CHAT_LOG}.lock", timeout=5):
+            try:
+                with open(CHAT_LOG, "r") as f:
+                    chat = json.load(f)
+            except (FileNotFoundError, json.JSONDecodeError):
+                chat = []
+            chat.append({
+                "agent":   "DerivAgent",
+                "message": message,
+                "time":    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            })
+            with open(CHAT_LOG, "w") as f:
+                json.dump(chat[-50:], f, indent=2)
+    except Exception:
+        logger.error("Failed to post to chat")
 
 
 def on_message(ws, message):
@@ -109,12 +123,16 @@ def on_message(ws, message):
 
         if msg_type == "authorize":
             if data.get("error"):
-                print(f"  Auth error: {data['error']['message']}")
+                msg = data['error']['message']
+                logger.error(f"Auth error: {msg}")
+                if "disabled" in msg.lower():
+                    logger.error("The Deriv API token's account is disabled (demo expired or revoked).")
+                    logger.error("Generate a new token at https://app.deriv.com/account/api-token")
+                    logger.error("Then update DERIV_API_TOKEN in config.py or .env")
             else:
                 acc = data.get("authorize", {})
-                print(f"  Authorised: {acc.get('loginid', 'OK')}")
-                print(f"  Balance: ${acc.get('balance', 0)}")
-                print()
+                logger.info(f"Authorised: {acc.get('loginid', 'OK')}")
+                logger.info(f"Balance: ${acc.get('balance', 0)}")
                 subscribe_to_ticks(ws)
 
         elif msg_type == "tick":
@@ -125,7 +143,7 @@ def on_message(ws, message):
                 # Convert WS code to MT5 name
                 mt5_name = WS_TO_MT5.get(ws_code, ws_code + ".0")
                 display  = SYNTHETIC_SYMBOLS.get(mt5_name, ws_code)
-                live_prices[mt5_name] = {
+                live_prices[display] = {
                     "name":    display,
                     "price":   price,
                     "ws_code": ws_code,
@@ -138,50 +156,44 @@ def on_message(ws, message):
 
 
 def on_error(ws, error):
-    print(f"  WebSocket error: {error}")
+    logger.error(f"WebSocket error: {error}")
 
 
 def on_close(ws, close_status_code, close_msg):
     global ws_connected
     ws_connected = False
-    print("  Deriv WebSocket closed")
+    logger.info("Deriv WebSocket closed")
 
 
 def on_open(ws):
     global ws_connected
     ws_connected = True
-    print("  Connected to Deriv WebSocket")
-    print("  Authorising...")
+    logger.info("Connected to Deriv WebSocket")
+    logger.info("Authorising...")
     ws.send(json.dumps({"authorize": DERIV_API_TOKEN}))
 
 
 def subscribe_to_ticks(ws):
-    print(f"  Subscribing to {len(WS_CODE_MAP)} synthetic indices...")
+    logger.info(f"Subscribing to {len(WS_CODE_MAP)} synthetic indices...")
     for mt5_name, ws_code in WS_CODE_MAP.items():
         ws.send(json.dumps({"ticks": ws_code, "subscribe": 1}))
         time.sleep(0.1)
-    print(f"  All {len(WS_CODE_MAP)} symbols subscribed")
-    print()
+    logger.info(f"All {len(WS_CODE_MAP)} symbols subscribed")
 
 
 def run():
     global ws_connected
 
-    print("=" * 55)
-    print("DERIV AGENT STARTED - FINAL VERSION")
-    print("Synthetic indices live 24/7 including weekends")
-    print(f"Monitoring {len(SYNTHETIC_SYMBOLS)} symbols")
-    print("=" * 55)
-    print()
+    logger.info("DerivAgent started")
+    start_health_server("DerivAgent", 8088)
 
     if not DERIV_API_TOKEN or DERIV_API_TOKEN == "paste-your-deriv-token-here":
-        print("ERROR: Add your Deriv API token to config.py")
+        logger.error("ERROR: Add your Deriv API token to config.py")
         return
 
     while True:
         try:
-            print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                  f"Connecting to Deriv API...")
+            logger.info(f"Connecting to Deriv API...")
 
             ws = websocket.WebSocketApp(
                 DERIV_WS_URL,
@@ -199,31 +211,33 @@ def run():
             t.start()
 
             last_print = 0
+            _last_hb = 0
             while t.is_alive():
+                now = time.time()
+                if now - _last_hb >= 30:
+                    heartbeat("DerivAgent", pid=os.getpid())
+                    _last_hb = now
                 if time.time() - last_print >= 60:
                     if live_prices:
-                        print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                              f"{len(live_prices)} live prices:")
+                        logger.info(f"{len(live_prices)} live prices:")
                         for sym, d in list(live_prices.items())[:6]:
-                            print(f"  {d['name']:<35} {d['price']}")
-                        print()
+                            logger.info(f"  {d['name']:<35} {d['price']}")
                         post_to_chat(
                             f"Deriv: {len(live_prices)} synthetic symbols live"
                         )
                     else:
-                        print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                              f"Waiting for prices...")
+                        logger.info(f"Waiting for prices...")
                     last_print = time.time()
                 time.sleep(5)
 
-            print("  Connection lost - reconnecting in 10 seconds...")
+            logger.info("Connection lost - reconnecting in 10 seconds...")
             time.sleep(10)
 
         except KeyboardInterrupt:
-            print("\nDeriv Agent stopped")
+            logger.info("DerivAgent stopped")
             break
         except Exception as e:
-            print(f"Error: {e}")
+            logger.error(f"Error: {e}")
             time.sleep(15)
 
 

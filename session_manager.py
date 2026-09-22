@@ -1,11 +1,23 @@
 # ============================================
 # SESSION MANAGER - UPDATED
-# Uses correct Deriv MT5 symbol names with .0 suffix
+# Uses correct Deriv MT5 symbol names
 # ============================================
 
 from datetime import datetime, timezone
 import MetaTrader5 as mt5
 import json
+from filelock import FileLock
+
+# Phase 5: Confidence Optimizer Integration
+try:
+    from confidence_optimizer import get_effective_confidence, get_session_avoid_list
+    CONFIDENCE_OPT_AVAILABLE = True
+except ImportError:
+    CONFIDENCE_OPT_AVAILABLE = False
+    def get_effective_confidence(session, symbol, base_confidence=None):
+        return base_confidence.get(session, 70) if base_confidence else 70
+    def get_session_avoid_list():
+        return []
 
 
 SESSIONS = {
@@ -15,37 +27,44 @@ SESSIONS = {
     "NEW_YORK": {"open": 13, "close": 22, "next_day": False},
 }
 
-# Best symbols per session - using correct .0 suffix names
+# Best symbols per session
 SESSION_SYMBOLS = {
     "SYDNEY": [
-        "AUDUSD.0", "NZDUSD.0", "USDCAD.0",
-        "Volatility 75 Index.0", "Volatility 50 Index.0"
+        "AUDUSD", "NZDUSD", "USDCAD",
+        "Volatility 50 Index"
     ],
     "TOKYO": [
-        "USDJPY.0", "AUDUSD.0", "EURJPY.0",
-        "Volatility 75 Index.0", "Volatility 50 Index.0"
+        "USDJPY", "AUDUSD", "EURJPY",
+        "Volatility 50 Index"
     ],
     "LONDON": [
-        "EURUSD.0", "GBPUSD.0", "USDCHF.0",
-        "Volatility 75 Index.0", "USDJPY.0"
+        "XAUUSD"
     ],
     "NEW_YORK": [
-        "EURUSD.0", "GBPUSD.0", "USDCAD.0",
-        "Volatility 75 Index.0", "USDJPY.0"
+        "XAUUSD"
     ],
     "LONDON_NEWYORK": [
-        "EURUSD.0", "GBPUSD.0", "USDJPY.0",
-        "USDCHF.0", "USDCAD.0",
-        "Volatility 75 Index.0"
+        "XAUUSD"
     ],
     "WEEKEND": [
-        "Volatility 75 Index.0",
-        "Volatility 75 (1s) Index.0",
-        "Volatility 50 Index.0",
-        "Volatility 25 Index.0",
-        "Boom 500 Index.0",
-        "Crash 500 Index.0",
+        "Volatility 50 Index",
+        "Volatility 25 Index",
+        "Boom 500 Index",
+        "Crash 500 Index",
     ],
+}
+
+# Phase 5: Per-symbol TP/SL overrides (based on volatility characteristics)
+SYMBOL_OVERRIDES = {
+    "Volatility 75 Index": {"tp_pips": 15, "sl_pips": 10, "min_confidence": 65},
+    "Volatility 50 Index": {"tp_pips": 20, "sl_pips": 12, "min_confidence": 65},
+    "Volatility 25 Index": {"tp_pips": 25, "sl_pips": 15, "min_confidence": 65},
+    "Boom 500 Index":      {"tp_pips": 30, "sl_pips": 20, "min_confidence": 70},
+    "Crash 500 Index":     {"tp_pips": 30, "sl_pips": 20, "min_confidence": 70},
+    "EURUSD":              {"tp_pips": 10, "sl_pips": 6,  "min_confidence": 60},
+    "GBPUSD":              {"tp_pips": 12, "sl_pips": 8,  "min_confidence": 60},
+    "USDJPY":              {"tp_pips": 10, "sl_pips": 6,  "min_confidence": 60},
+    "XAUUSD":              {"tp_pips": 15, "sl_pips": 10, "min_confidence": 70},
 }
 
 SESSION_STRATEGY = {
@@ -55,7 +74,7 @@ SESSION_STRATEGY = {
         "tp_pips":        50,
         "sl_pips":        30,
         "min_confidence": 70,
-        "max_trades":     2,
+        "max_trades":     50,
         "lot_multiplier": 0.5,
         "description":    "Sydney session - quiet, conservative swing trades"
     },
@@ -65,39 +84,39 @@ SESSION_STRATEGY = {
         "tp_pips":        30,
         "sl_pips":        20,
         "min_confidence": 65,
-        "max_trades":     3,
+        "max_trades":     50,
         "lot_multiplier": 0.7,
         "description":    "Tokyo session - medium activity on JPY pairs"
     },
     "LONDON": {
         "mode":           "SCALP",
         "timeframe":      "M5",
-        "tp_pips":        8,
-        "sl_pips":        6,
-        "min_confidence": 60,
-        "max_trades":     5,
+        "tp_pips":        15,
+        "sl_pips":        10,
+        "min_confidence": 70,
+        "max_trades":     50,
         "lot_multiplier": 1.0,
-        "description":    "London session - scalp EUR GBP Gold JPY"
+        "description":    "London session - ORB scalping on XAUUSD with major structures"
     },
     "NEW_YORK": {
         "mode":           "SCALP",
         "timeframe":      "M5",
-        "tp_pips":        8,
-        "sl_pips":        6,
-        "min_confidence": 60,
-        "max_trades":     5,
+        "tp_pips":        15,
+        "sl_pips":        10,
+        "min_confidence": 70,
+        "max_trades":     50,
         "lot_multiplier": 1.0,
-        "description":    "New York session - scalp EUR GBP Gold CAD"
+        "description":    "New York session - ORB scalping on XAUUSD with major structures"
     },
     "LONDON_NEWYORK": {
-        "mode":           "AGGRESSIVE_SCALP",
-        "timeframe":      "M1",
-        "tp_pips":        6,
-        "sl_pips":        4,
-        "min_confidence": 55,
-        "max_trades":     5,
-        "lot_multiplier": 1.2,
-        "description":    "London+NY overlap - best hours, all top pairs active"
+        "mode":           "SCALP",
+        "timeframe":      "M5",
+        "tp_pips":        15,
+        "sl_pips":        10,
+        "min_confidence": 70,
+        "max_trades":     50,
+        "lot_multiplier": 1.0,
+        "description":    "London+NY overlap - XAUUSD M5 scalp"
     },
     "WEEKEND": {
         "mode":           "SWING",
@@ -105,7 +124,7 @@ SESSION_STRATEGY = {
         "tp_pips":        100,
         "sl_pips":        60,
         "min_confidence": 65,
-        "max_trades":     3,
+        "max_trades":     50,
         "lot_multiplier": 0.8,
         "description":    "Weekend - synthetic indices only, swing trades"
     },
@@ -124,8 +143,9 @@ SESSION_STRATEGY = {
 
 def apply_meta_reflection(strategy, session_name):
     try:
-        with open("self_reflection.json", "r") as f:
-            reflections = json.load(f)
+        with FileLock("self_reflection.json.lock", timeout=5):
+            with open("self_reflection.json", "r") as f:
+                reflections = json.load(f)
         
         # If the Meta-Agent has written specific overrides for this session
         if session_name in reflections:
@@ -152,11 +172,14 @@ def get_session_info():
 
     hour_nairobi = (hour_utc + 3) % 24
 
-    is_saturday           = weekday == 5
-    is_sunday_before_open = (weekday == 6 and hour_utc < 21)
+    is_weekend       = (weekday == 5) or (weekday == 6 and hour_utc < 21)
+    is_friday_night  = (weekday == 4 and hour_utc >= 22)
+    is_friday_ny     = (weekday == 4 and hour_utc >= 21 and hour_utc < 22)
 
-    if is_saturday or is_sunday_before_open:
+    if is_weekend or is_friday_night:
         session_name = "WEEKEND"
+    elif is_friday_ny:
+        session_name = "NEW_YORK"
     else:
         in_london  = 8  <= hour_utc < 17
         in_newyork = 13 <= hour_utc < 22
@@ -182,11 +205,32 @@ def get_session_info():
     # Phase 4: True Autonomous Learning Application
     strategy     = apply_meta_reflection(strategy, session_name)
     
-    symbols      = SESSION_SYMBOLS.get(session_name, ["EURUSD.0"])
+    symbols      = SESSION_SYMBOLS.get(session_name, ["EURUSD"])
     live_symbols = get_live_symbols(symbols)
+    primary_symbol = live_symbols[0] if live_symbols else ""
+
+    # Phase 5: Dynamic Confidence Adjustment (self-improving thresholds)
+    if CONFIDENCE_OPT_AVAILABLE:
+        effective_confidence = get_effective_confidence(
+            session_name, 
+            primary_symbol,
+            {k: v["min_confidence"] for k, v in SESSION_STRATEGY.items() if "min_confidence" in v}
+        )
+        strategy["min_confidence"] = effective_confidence
+    
+    # Phase 5: Apply per-symbol TP/SL overrides
+    if primary_symbol in SYMBOL_OVERRIDES:
+        symbol_override = SYMBOL_OVERRIDES[primary_symbol]
+        strategy["tp_pips"] = symbol_override.get("tp_pips", strategy["tp_pips"])
+        strategy["sl_pips"] = symbol_override.get("sl_pips", strategy["sl_pips"])
+        # Only override min_confidence if not already set by confidence optimizer
+        if "min_confidence" not in symbol_override or strategy["min_confidence"] == SESSION_STRATEGY.get(session_name, {}).get("min_confidence", 70):
+            strategy["min_confidence"] = symbol_override.get("min_confidence", strategy["min_confidence"])
+    
     good_to_trade = (
         session_name not in ["CLOSED"] and
-        strategy["mode"] != "HOLD"
+        strategy["mode"] != "HOLD" and
+        bool(live_symbols)
     )
 
     return {
@@ -194,7 +238,7 @@ def get_session_info():
         "mode":           strategy["mode"],
         "good_to_trade":  good_to_trade,
         "symbols":        live_symbols,
-        "primary_symbol": live_symbols[0] if live_symbols else "EURUSD.0",
+        "primary_symbol": primary_symbol,
         "timeframe":      strategy["timeframe"],
         "tp_pips":        strategy["tp_pips"],
         "sl_pips":        strategy["sl_pips"],
@@ -235,18 +279,23 @@ def get_live_symbols(symbol_list):
         except:
             pass
 
-    return live if live else ["EURUSD.0"]
+    return live
 
 
 def save_session_data(session_info):
-    with open("session_data.json", "w") as f:
-        json.dump(session_info, f, indent=2)
+    try:
+        with FileLock("session_data.json.lock", timeout=5):
+            with open("session_data.json", "w") as f:
+                json.dump(session_info, f, indent=2)
+    except:
+        pass
 
 
 def read_session_data():
     try:
-        with open("session_data.json", "r") as f:
-            return json.load(f)
+        with FileLock("session_data.json.lock", timeout=5):
+            with open("session_data.json", "r") as f:
+                return json.load(f)
     except:
         return get_session_info()
 

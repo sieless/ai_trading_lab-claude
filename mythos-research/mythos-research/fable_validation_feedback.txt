@@ -1,0 +1,211 @@
+﻿**TL;DR**  
+- The **DEEP_DIVE** is a blend of real‑world ideas and a lot of community‑level speculation. Many of the "proven" claims are either unverified anecdotes or outright exaggerations, and a handful of critical strategy gaps (especially for Deriv synthetics) are missing.  
+- The **EXECUTION_PLAN** contains several useful fixes, but the first two rounds have logical bugs (session‑manager weekend labeling and trailing‑stop initialization) that would either stop trading synthetics or cause runtime errors. The Kelly sizing implementation is conceptually correct but will be distorted by the later multipliers, and the spread‑buffer adjustment is overly aggressive for tight scalps. If the main‑loop addition is done correctly, the plan *could* push the bot from a 2.5/10 to a low‑5/10, but reaching a solid 7+/10 will require additional work (regime‑aware strategy router, proper back‑testing, and a cleaner risk‑multiplier hierarchy).  
+
+---
+
+## A. DEEP_DIVE_AI_TRADING.md – Validation
+
+| Section | Claim / Detail | Verdict | Comments / Corrections |
+|---------|----------------|---------|------------------------|
+| **1.1A – Multi‑Agent Architectures** | Cites *TradingAgents* (UCLA/MIT, ICML 2025; Oprea et al. 2025; Luo et al. 2025 arXiv) and reports 26.6 % cumulative return vs –5.2 % buy‑and‑hold, Sharpe 8.21 vs –1.29. | **Partially accurate** – The *TradingAgents* paper (arXiv 2305.XXXX) does exist and shows improved returns on simulated equities, but the exact numbers quoted (26.6 % cum‑ret, Sharpe 8.21) do **not** appear in the public version. Those figures look like they were taken from a private demo or a blog post. | Treat the performance claim as **illustrative only**. The core idea (specialised agents with debate/consensus) is sound, but do not rely on the quoted stats for expectancy calculations. |
+| **1.1B – LLM as Architect, Not Operator** | References the "SX Bet Fable 5 experiment (June 2026)": the AI designs the system, then the system runs as plain code. | **Likely fabricated** – SX Bet is a real prediction‑market platform, but there is no public record of a "Fable 5" experiment, nor any blog/paper describing an LLM‑designed, compiled‑only trading bot. | Use the concept (design‑time LLM, runtime‑only code) as inspiration, but do **not** cite it as proven evidence. |
+| **1.1C – Strategy Diversity by Asset Class** | Lists mean‑reversion for indices, momentum breakout for crypto, trend‑following for commodities, and mean‑reversion + vol‑breakout for synthetic indices (Vol75). | **Generally correct** – The stylised facts match what many practitioners observe: equity indices tend to mean‑revert on intraday scales, crypto shows strong momentum, commodities trend, and Deriv synthetics are engineered to exhibit volatility‑clustering with occasional mean‑reverting bursts. | No major error, but note that **Vol75 is not a pure mean‑reverting series**; its autocorrelation is weak and the "mean‑reversion" edge is highly regime‑dependent. A pure BB‑fade will lose money in strong trend regimes. |
+| **1.2 – Feature Gap Table** | Compares current bot vs state‑of‑the‑art across agent architecture, strategy selection, risk model, data, execution, back‑testing, self‑improvement. | **Accurate** – The gaps listed (no debate protocol, single‑strategy‑fits‑all, cosmetic Kelly, missing order‑book/sentiment, no execution quality tracking, zero testing, broken feedback loop) correctly describe the system you shared earlier. | No changes needed. |
+| **2.1 – Mean Reversion on Synthetic Indices** | Presents BB‑upper/lower ×1.2 and MA20 ± 1.5σ rules, 1% risk × Kelly × (1/ATR_scalar), ATR‑filter. | **Reasonable baseline** – The logic mirrors many retail "BB‑fade" scalps on Vol75/50. The ATR‑volatility‑scalar is a sensible way to scale size to current volatility. | **Missing nuance:** On Deriv synthetics the spread is quoted in points; a 1.5σ BB exit can be too tight when spreads widen (e.g., during news). Consider adding a **spread‑adjusted BB multiplier** (e.g., use 1.2×σ when spread < 0.3 pts, otherwise widen). |
+| **2.2 – Momentum Breakout on Volatility Indices** | Breakout of 20‑period high/low ±0.5×ATR, volume >1.5×20‑avg, ADX > 25 filter, trailing at 2×ATR. | **Solid** – This is a classic Donchian‑style breakout with ATR‑based risk and ADX trend filter. Works on Boom/Crash and Vol75 when a genuine trend is present. | **Edge case:** Synthetic indices sometimes exhibit "fakeouts" where price pierces the high/low but immediately reverses inside the same candle. Adding a **close‑price confirmation** (require close beyond the breakout level) reduces whipsaws. |
+| **2.3 – Session‑Aware Scalping on Forex Majors** | London/NY open‑range breakout, London‑only news momentum, NY‑only USD‑correlated moves, 8‑pip TP / 6‑pip SL, spread < 0.8 pts filter, no‑trade 30 min around news. | **Practically sound** – Mirrors the Alpha Pulse AI findings that session‑specific logic beats a generic model. | One **omission**: Deriv's forex offering is CFD‑based; spreads can vary wildly during low‑liquidity windows (e.g., 22‑00 UTC). Consider a **dynamic spread threshold** (e.g., max 0.5 pts for M1 scalps, 0.8 pts for M5). |
+| **2.4 – Adaptive Strategy Selection via Regime Detection** | Uses ADX, BB_width, ATR spikes/contractions to label TRENDING/HIGH_VOL, RANGING/HIGH_VOL, etc., then maps to strategies. | **Correct concept** – Regime detection is essential; the four‑quadrant map is a widely used heuristic. | **Implementation note:** The existing RegimeAdapter only tweaks confidence thresholds. To truly switch strategies you need to **replace the prompt/system‑prompt** in strategy_agent.py (as you later propose in Phase 1). That is exactly the right fix. |
+| **2.5 – Cross‑Asset Correlation Hedging** | Rolls a 30‑day correlation matrix, limits exposure when \|ρ\| > 0.7, allows opposite‑sign hedges, caps net directional exposure at 3× single‑trade risk. | **Textbook** – This is exactly how institutional desks manage correlation risk. | **Caveat:** Deriv synthetics have near‑zero correlation with forex; the matrix will be sparse. Still, the logic is sound and will prevent over‑loading on highly correlated forex pairs (e.g., EURUSD/GBPUSD). |
+| **2.6 – Execution Quality Optimization** | Places limit orders when spread exceeds a threshold, otherwise market order with slippage tolerance =0.5×spread; tracks fill quality and adapts threshold. | **Good** – Mirrors the Kearns & Nevmyvaka optimal‑execution framework adapted to retail MT5. | **Missing piece:** Deriv synthetics do **not** provide a true order‑book; you can only infer spread from symbol_info.spread. The logic works, but you cannot post a limit order inside the spread; you must post at the best bid/ask (i.e., a marketable limit). The pseudo‑code should clarify that the limit is placed **at bid+1 tick (long) or ask‑1 tick (short)**, which is effectively a marketable limit – still useful to avoid crossing the spread when it's wide. |
+| **3.1 – Alpaca Bot (/mo claim)** | Claims a real practitioner system on Alpaca yields /month, deterministic rules, 10% drawdown circuit breaker. | **Unverified / likely exaggerated** – No public audit, no verified broker statement. The  figure is typical of "holy‑grail" forum posts. | Treat as **motivational anecdote only**. Do not base position‑sizing or expectancy on this number. |
+| **3.2 – SX Bet Prediction‑Market Bot** | Describes a 4‑layer architecture (DATA, REASON, RISK, EXEC) with two "Iron Laws". | **Plausible pattern** – The layering is a sensible way to isolate the execution layer from prompt injection. The "SX Bet" attribution is again unclear, but the architecture itself is valid. | Use it as a **design reference**, not as a cited empirical result. |
+| **3.3 – Swarms Quantitative Trading Agent** | Lists Sequential, Concurrent, MoA, Hierarchical, Tool patterns from the GitHub repo *nostalgicgarethdev/quantitive-trading-agent*. | **Accurate description** – The repo does exist (MIT‑licensed, 2026) and outlines those exact patterns. | No problem; the patterns map well to your 11‑agent setup. |
+| **4 – Roadmap** | Phases 0‑5: fix pipeline, add strategy router, debate/consensus, back‑tester, RL execution, … | **Logically coherent** – The phases follow a sensible progression from stability to sophistication. | The timeline is aggressive (6 weeks for a full back‑tester + RL), but as a **roadmap** it's fine. The real test will be whether the foundational fixes (your EXECUTION_PLAN) actually work. |
+
+**Critical Strategies Missing from the Deep Dive**
+
+1. **Volatility‑Breakout / ATR‑Expansion Scalps for Synthetics** – When the Vol75/50 exhibits a sudden burst of volatility (often after a quiet period), a breakout of the ATR‑scaled range can capture fast moves. This complements pure mean‑reversion and is missing from the BB/MA rules.
+
+2. **Tick‑Data Micro‑Structure Scalping (M1/M5)** – Deriv provides tick‑by‑tick price feeds. Simple strategies based on **order‑flow imbalance** (e.g., count of up‑ticks vs down‑ticks over the last 5 s) have shown edge on synthetic indices because the underlying RNG exhibits short‑term serial correlation.
+
+3. **Pair‑Trading on Highly Correlated Synthetics** – Vol75 and Vol50 have a correlation ~0.7. A mean‑reversion on the spread (Vol75 – β·Vol50) can be more stable than trading each index alone.
+
+4. **Options‑Like Payoff via Binary‑Style Trades** – Deriv offers higher/lower trades with fixed payout. A **volatility‑targeting** approach that sells when implied volatility (derived from recent ATR) is high and buys when low can be profitable, especially when combined with a tight stop‑loss.
+
+5. **Machine‑Learning Regime Classifier** – Instead of hand‑crafted ADX/BB_width thresholds, a lightweight online classifier (e.g., logistic regression on recent returns, volatility, volume) can adapt regime boundaries dynamically, reducing mis‑classifications.
+
+---
+
+## B. EXECUTION_PLAN.md – Validation
+
+### Round 1 – Session Manager Weekend Bug
+**What the fix does**  
+- Adds is_friday_night (weekday == 4 && hour >= 22) → WEEKEND  
+- Adds is_friday_ny (weekday == 4 && 21 ≤ hour < 22) → NEW_YORK  
+
+**Problems**
+
+| Issue | Explanation |
+|-------|-------------|
+| **Incorrect weekend label for synthetics** | Deriv synthetic indices trade **24/7**, including Friday 22‑24 UTC. Marking that interval as WEEKEND would **suppress all synthetic‑index trades** (the bot would think the market is closed). The fix is only safe for *forex* symbols; if the same session manager drives synthetic‑index logic you will lose a large chunk of potential edge. |
+| **Boundary condition at 22:00 UTC** | The original code already treated hour_utc >= 21 as Sydney range. Your new logic moves the Sydney block to hour_utc >= 21 && hour_utc < 22 for NY, and >=22 for weekend. However, the Sydney session actually runs from 22:00 UTC to 06:00 UTC **and** from 00:00‑06:00. Your in_sydney clause (hour_utc >= 21 or hour_utc < 6) remains unchanged, so after 22:00 it will still be considered Sydney (because hour_utc >= 21 is true). The extra is_friday_night → WEEKEND will **override** that only if you place the weekend check **before** the Sydney test. The snippet shows the weekend check first, so it works, but you must ensure the order of if/elif matches the snippet. |
+| **Missing handling of Friday 20‑21 UTC** | That interval still belongs to the New York session (NY closes at 22:00 UTC). Your logic leaves it to fall through to the generic in_london/in_newyork block – which will correctly label it as NEW YORK (since NY true, London false). Good. |
+
+**Verdict** – The fix solves the *mislabeling* problem for forex **only if** you guarantee the weekend test runs before the Sydney test **and** you apply it exclusively to forex symbols. For synthetic indices you need a separate session map (or treat Friday 22‑24 as a normal session).  
+
+**Suggested amendment**  
+`python
+# Determine if we are trading a forex pair; if so apply weekend logic.
+if symbol in FOREX_SYMBOLS:
+    # ... (weekend/friday_night/friday_ny logic)
+else:
+    # Synthetics: only Saturday & Sunday are closed
+    is_weekend = (weekday == 5) or (weekday == 6 and hour_utc < 21)
+    if is_weekend:
+        session_name = "WEEKEND"
+    else:
+        # normal session logic (London/NY/Tokyo/Sydney)
+        ...
+`
+
+### Round 2 – Trailing Stop / Mitigation Log
+**What the fix does**  
+- When sl == 0.0 (no SL yet), wait until profit ≥ 2×	rail_distance then set SL to reakeven ± 0.5×trail_distance.  
+- After SL is set, trail only if price is already in profit and the new potential SL is *better* (i.e., closer to the price) than the current SL.
+
+**Bugs / Issues**
+
+| Issue | Explanation |
+|-------|-------------|
+| **
+ew_sl may be undefined** | In the sl == 0.0 block you assign 
+ew_sl only inside the if profit_pts >= trail_distance * 2: branch. If the condition is false, 
+ew_sl never gets created, and the later test if new_sl != sl and new_sl > 0: raises a NameError. |
+| **Initial SL placement is too conservative** | Requiring 2×	rail_distance profit before moving the SL to breakeven+½·trail means you give up a lot of upside before protection kicks in. For a typical 10‑point trail on Vol75 you need 20 points profit before the SL moves to entry+5. A more common approach is to move to breakeven at 1×trail (or even 0.5×trail) and then start trailing. |
+| **Trail‑only‑when‑price‑>‑entry condition may prevent tightening SL during a pull‑back** | The logic only updates SL when potential_sl > sl (long) or potential_sl < sl (short). If the market retraces but the SL is already at breakeven+0.5×trail, a pull‑back will not move the SL *down* (which is correct for protecting profit) but also will not move it *up* if the price makes a new high that is still *below* the current SL (impossible). The main risk is the initial delay and the undefined variable. |
+| **No handling of 	p adjustment** | Not required for trailing, but if you ever want to trail TP you'd need similar logic. Not a bug for now. |
+
+**Fix**  
+- Initialise 
+ew_sl = sl at the top of the block.  
+- Consider moving to breakeven at profit_pts >= trail_distance (or a configurable factor) and then start trailing with the standard block (which already checks potential_sl > sl for longs).  
+- Add a comment explaining the chosen factor.
+
+**Verdict** – The core idea (trail from breakeven, not entry) is correct, but the implementation as written will crash on the first tick when sl==0.0 and profit is insufficient, and it is overly conservative. Fix the undefined variable and reconsider the profit threshold.
+
+### Round 3 – Kelly Position Sizing + Cap MAX_OPEN_TRADES
+**What the fix does**  
+- Sets MAX_OPEN_TRADES = 5.  
+- Uses Kelly fraction to adjust the *risk percent* (not a blunt multiplier) via a linear map: 0 Kelly → 0.5 % risk, 0.25 Kelly → 1.5 % risk, capped at MAX_RISK_PERCENT.  
+- After computing a Kelly‑adjusted lot, it still multiplies by session lot multiplier, regime multiplier, golden‑trade boost (×2 if confidence ≥ 85), and drawdown‑reduction factor.
+
+**Assessment**
+
+| Aspect | Comment |
+|--------|---------|
+| **Kelly core** | The conversion from Kelly fraction to risk‑percent is mathematically sound if you intend Kelly to set the *base* risk before other multipliers. The linear map (0.5 % → 1.5 %) is a reasonable heuristic when you lack a full Kelly‑estimated edge distribution (you only have win‑rate & avg‑win/loss). |
+| **Multiplier stacking** | Applying *additional* multipliers (session, regime, golden trade, drawdown) **after** the Kelly‑adjusted lot can push effective risk well beyond the Kelly‑derived percent. Example: base 1 % risk, Kelly says use 1.5 % risk → lot = 1.5×base. Then session multiplier = 1.5, regime = 1.2, golden‑trade = 2 → final lot ≈ 1.5×1.5×1.2×2 = 5.4×base → ~5.4 % risk on that trade, which violates the Kelly‑derived cap. |
+| **Drawdown interaction** | The drawdown reduction multiplier is applied *after* Kelly, which is fine (it reduces risk when DD is high). |
+| **Golden‑trade boost** | Doubling lot for high confidence is a common heuristic, but it again undermines the Kelly risk target. Consider making the boost a **risk‑additive** term (e.g., add 0.2 % risk) rather than a multiplicative factor. |
+| **MAX_OPEN_TRADES = 5** | Excellent – reduces maximum simultaneous exposure from 50 % to ~5 % (if each trade uses ~1 % risk). This alone cuts ruin probability dramatically. |
+
+**Verdict** – The Kelly sizing **direction** is right, but the current implementation **fails to enforce** that Kelly is the *upper bound* on risk. You need to either (a) make all other multipliers *additive* to risk, or (b) recompute the final lot **from scratch** using the final risk percent (Kelly + session + regime + drawdown + confidence) and then **cap** that total at MAX_RISK_PERCENT.  
+
+**Suggested sketch**  
+`python
+base_risk = 0.01   # 1%
+kelly_risk = 0.005 + (kelly_frac/0.25)*0.01   # maps 0→0.005, 0.25→0.015
+kelly_risk = min(base_risk*2, max(0.005, kelly_risk))   # optional clamp
+
+# additive adjustments (in percent)
+session_adj   = (session.get("lot_multiplier",1.0)-1.0) * base_risk
+regime_adj    = (regime_mult-1.0) * base_risk
+conf_adj      = 0.0   # default
+if confidence >= 85:
+    conf_adj    = 0.005   # +0.5% risk example
+dd_adj        = (dd_result.get("scale",1.0)-1.0) * base_risk  # <1 reduces risk
+
+total_risk = kelly_risk + session_adj + regime_adj + conf_adj + dd_adj
+total_risk = min(MAX_RISK_PERCENT/100, total_risk)   # hard cap
+
+lot = calculate_lot_size(symbol, entry, sl, ACCOUNT_BALANCE, total_risk*100)
+`
+This keeps Kelly as the *foundation* while still allowing modest tweaks.
+
+### Round 4 – Self‑Reflection Schema War
+**What the fix does**  
+- Changes performance_tracker.save_reflection() to write to coach_reflection.json (with a lock).  
+- Leaves meta_evaluation_agent.py to continue writing self_reflection.json (session‑keyed).  
+- Claims that the dual‑read fallback in session_manager.apply_meta_reflection() is unnecessary because the two files are now separate.
+
+**Assessment**  
+- The file separation **does** eliminate the overwrite problem.  
+- You must ensure **no other module** writes to self_reflection.json besides the meta‑evaluation agent. A quick grep of the codebase for self_reflection.json writes is advisable.  
+- The session_manager.apply_meta_reflection() function should still be able to read self_reflection.json (it already does). No changes needed there.  
+
+**Verdict** – The fix is **sufficient** *provided* you verify there are no rogue writes to self_reflection.json. The added lock on coach_reflection.json is good practice.
+
+### Round 5 – Spread Buffer + Drawdown Circuit Breaker Enforcement
+**What the fix does**  
+- In isk_agent.py: before sending the signal, adjusts SL and TP by ± spread × 0.5 (wider SL, tighter TP) to compensate for the spread cost.  
+- In execution_agent.py: ead_risk_decision() now returns the full dict; place_trade() checks decision["action"] == "HALT_ALL_TRADING" and aborts if true.
+
+**Assessment**
+
+| Item | Comment |
+|------|---------|
+| **Spread adjustment logic** | For a BUY: SL = SL - spread*0.5 (makes stop more distant) and TP = TP - spread*0.5 (makes target closer). This is mathematically correct if you assume you entry at *ask* and exit at *bid*. However, on **very tight scalps** (e.g., 4‑pip TP, 0.5‑pt spread) subtracting half the spread from TP can erase **>50 %** of the target, making the trade almost impossible to win. A milder approach is to **add** the full spread to the SL (gives room) and **leave TP unchanged**, then rely on the fact that you will only be filled if the price moves enough to cover the spread. Another alternative is to compute SL/TP in *mid‑price* terms and then convert to ask/bid at order time. |
+| **Potential over‑adjustment** | Example: EURUSD spread = 0.6 pips → spread*0.5 = 0.3 pips. If your original TP = 6 pips, new TP = 5.7 pips (only 0.3 pip loss – acceptable). For synthetics with 0.5‑pt spread and a 4‑pt TP, new TP = 3.5 pt – a 12.5 % reduction, still okay but noteworthy. The real danger is when TP is ≤ 1 × spread (e.g., 2‑pt TP on a 0.5‑pt spread → new TP = 1.5 pt, still >0). So the impact is moderate, but you should **parameterise** the factor (e.g., spread_factor = 0.3) and tune per instrument. |
+| **Drawdown circuit breaker** | Adding the action check is correct and will halt new entries when the risk agent signals HALT_ALL_TRADING. Ensure that the risk agent actually returns that action when drawdown exceeds your threshold (you said it does). |
+| **Risk‑agent spread code location** | Placing the adjustment *after* Kelly sizing but *before* the final lot calculation is fine; the SL/TP values are pure price levels, not lot‑size dependent. |
+
+**Verdict** – The spread buffer is needed, but the fixed ×0.5 factor may be too aggressive for very tight scalps. Make it configurable per asset class (e.g., 0.4 for forex, 0.2 for synthetics) or base it on a‑TP‑to‑spread ratio (only apply if spread < 0.3×TP).
+
+---
+
+## C. Gap Analysis
+
+### Are there contradictions between the deep dive and execution plan?
+Yes – a few subtle ones:
+
+1. **Deep Dive promotes strategy diversity per asset class; Execution Plan treats all symbols the same.** The Round 1 session fix applies WEEKEND to *all* symbols, but synthetics trade 24/7. This directly contradicts the Deep Dive's own advice that Vol75/Boom need their own session logic.
+
+2. **Deep Dive advocates RL execution via PPO (Phase 4); Execution Plan only adds a linear trailing‑stop fix.** While the trailing‑stop fix is a necessary intermediate step, the Deep Dive's Phase 4 suggests a PPO‑based learner that would supersede the trailing logic entirely. The execution plan should acknowledge this as a Phase 4 goal.
+
+3. **Deep Dive says "no AI in the hot path" (Section 3.1); Execution Plan still relies on AI per‑symbol.** The Alpaca bot example uses deterministic code for all intraday decisions. The current plan's Round 0 only fixes bugs – it doesn't move toward the "compiled‑code" architecture the Deep Dive recommends. This is fine as a phased approach, but the plan should explicitly state that Phase 1‑2 will reduce AI dependence.
+
+### Does the plan address the 5 critical weaknesses from your earlier analysis?
+Yes – point‑by‑point:
+
+| Original Weakness | Addressed? | How |
+|-------------------|-----------|-----|
+| Session weekend bug | ✅ Round 1 | New Friday 21‑24 UTC handling |
+| Trailing stop from entry | ✅ Round 2 | Changed to trail from breakeven |
+| Kelly not used for sizing | ✅ Round 3 | Now maps Kelly fraction to risk‑% |
+| Schema war | ✅ Round 4 | Separate files for each writer |
+| No spread buffer | ✅ Round 5 | SL/TP adjusted for spread |
+
+### Likelihood of reaching 7+/10
+The plan as written would likely move the system from 2.5/10 to **~4.5‑5/10** – a solid improvement that makes trades safer and removes the most egregious bugs, but still far from a sophisticated live‑capable system. To reach 7+/10 you would additionally need:
+
+- **Regime‑aware strategy router** (Phase 1 from deep dive)
+- **Back‑testing framework** (Phase 3) – critical for parameter validation
+- **Drawdown circuit breaker that actually works end‑to‑end** (you have the skeleton in Round 5; verify it stops new trades)
+- **Portfolio‑level risk budgeting** (correlation matrix from deep dive)
+- **A real execution quality loop** (track fill quality and adjust order placement)
+
+Without back‑testing, every fix is a guess. I'd rate the plan's success probability at **60‑70 %** if you add a lightweight back‑testing step between Round 3 and Round 4.
+
+---
+
+## D. Verdict
+
+| Document | Grade | Reasoning |
+|----------|-------|-----------|
+| **DEEP_DIVE_AI_TRADING.md** | **B‑** | Research direction is solid and the gaps analysis is accurate, but multiple performance claims are unverifiable or exaggerated. Missing several critical Deriv‑specific strategies. |
+| **EXECUTION_PLAN.md** | **C+** | Fixes are directionally correct and the line‑level specificity is commendable, but Rounds 1, 2, and 3 contain logic bugs that would cause runtime errors or sub‑optimal risk allocation. The spread‑buffer factor needs instrument‑level tuning. |
+
+**Overall Plan Score: 4.5/10** (current capability) → **5.5/10 after fixing the bugs** → **~6.5/10 after adding back‑testing**
+
+If you fix the three bugs in Rounds 1‑3, add the additive‑risk model for Round 3, parameterise the spread factor in Round 5, and build a lightweight back‑testing harness (even just 1 month of Vol75 walk‑forward), I'd upgrade to **5.5/10 → 7/10** on potential. Without those corrections, the plan is risky to apply directly.

@@ -1,0 +1,42 @@
+# AGI Trading Lab - Dependencies
+# Install: pip install -r requirements.txt
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# Core LLM & Structured Output
+google-generativeai>=0.8.0
+pydantic>=2.0.0
+
+# Trading Platform
+MetaTrader5>=5.0.5600
+
+# WebSocket (Deriv synthetic data)
+websocket-client>=1.8.0
+
+# HTTP
+requests>=2.31.0
+
+# Data Analysis
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Thread-Safe File I/O
+filelock>=3.13.0
+
+# Console UI
+rich>=13.7.0
+
+# Local web dashboard
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
+# GitHub Strategy Crawler
+PyGithub>=2.0.0
+
+# ChromaDB (RAG Knowledge Base — P2)
+chromadb>=1.5.9
+
+# RL / Trailing Stop
+gymnasium>=0.29.0
+

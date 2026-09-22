@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Lab Control Room</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AGI TRADING LAB</p>
+        <h1>Control room</h1>
+        <p class="muted">Manage new automated entries while the watcher protects open positions.</p>
+      </div>
+      <div id="connection" class="status-chip">Checking MT5...</div>
+    </header>
+
+    <section class="control-panel">
+      <div>
+        <p class="eyebrow">ENTRY AUTHORITY</p>
+        <h2 id="entry-status">Loading...</h2>
+        <p id="entry-detail" class="muted">Reading the execution gate.</p>
+      </div>
+      <button id="entry-button" class="primary" type="button">Loading...</button>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <p class="eyebrow">SESSION</p>
+        <div id="session" class="facts">Loading...</div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">ACCOUNT</p>
+        <div id="account" class="facts">Loading...</div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">RISK DECISION</p>
+        <div id="decision" class="facts">Loading...</div>
+      </article>
+    </section>
+
+    <section class="panel trades-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">OPEN POSITIONS</p>
+          <h2 id="trade-count">0 positions</h2>
+        </div>
+        <span class="muted">Watcher remains active when entries are disabled.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symbol</th><th>Side</th><th>Volume</th><th>Entry</th><th>Profit</th><th>SL</th><th>TP</th></tr></thead>
+          <tbody id="trades"><tr><td colspan="7" class="muted">No open positions.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">REALIZED P/L HISTORY</p>
+          <h2 id="history-summary">Loading...</h2>
+        </div>
+        <span class="muted">Closed MT5 deals, last 7 days</span>
+      </div>
+      <div id="history-stats" class="history-stats"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Volume</th><th>Price</th><th>Net P/L</th></tr></thead>
+          <tbody id="history"><tr><td colspan="6" class="muted">No closed trades.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

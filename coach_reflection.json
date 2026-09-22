@@ -1,0 +1,22 @@
+{
+  "reflection": "Recent Win Rate is 84.38%. Total PnL: $-34.32. System is performing very well. Strategy is aligned with current market conditions. WARNING: XAUUSD is our worst performer (Win Rate: 87% over 31 trades). AVOID trading XAUUSD unless macro trend is exceptionally clear.",
+  "stats": {
+    "total_trades": 32,
+    "win_rate": 84.38,
+    "total_profit": -34.32,
+    "worst_symbol": "XAUUSD",
+    "symbol_stats": {
+      "BTCUSD": {
+        "trades": 1,
+        "wins": 0,
+        "profit": -2.52
+      },
+      "XAUUSD": {
+        "trades": 31,
+        "wins": 27,
+        "profit": -31.800000000000008
+      }
+    }
+  },
+  "updated": "2026-09-22 09:36:15"
+}

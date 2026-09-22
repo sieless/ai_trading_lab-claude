@@ -1,0 +1,143 @@
+version: '3.8'
+
+services:
+  # ---- Core Trading Agents ----
+  session-agent:
+    build: .
+    command: python session_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  data-agent:
+    build: .
+    command: python data_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  strategy-agent:
+    build: .
+    command: python strategy_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  risk-agent:
+    build: .
+    command: python risk_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  execution-agent:
+    build: .
+    command: python execution_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  # ---- Intelligence Agents ----
+  news-agent:
+    build: .
+    command: python news_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  fear-greed-agent:
+    build: .
+    command: python fear_greed_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  deriv-agent:
+    build: .
+    command: python deriv_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  # ---- Meta Agents ----
+  performance-tracker:
+    build: .
+    command: python performance_tracker.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  meta-evaluation:
+    build: .
+    command: python meta_evaluation_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  notification-agent:
+    build: .
+    command: python notification_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  # ---- Supervisor (Watchdog) ----
+  supervisor:
+    build: .
+    command: python supervisor_agent.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+  # ---- Dashboard ----
+  dashboard:
+    build: .
+    command: python orchestrator.py
+    volumes:
+      - ./state:/app/state
+      - ./.env:/app/.env:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks:
+      - trading-net
+
+networks:
+  trading-net:
+    driver: bridge

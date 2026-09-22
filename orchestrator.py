@@ -11,6 +11,7 @@ import os
 import sqlite3
 from datetime import datetime
 from rich.console import Console
+from state_manager import init_db, get_agent_heartbeats
 
 console = Console()
 processes = {}
@@ -18,7 +19,7 @@ processes = {}
 def run_agent(name, script):
     try:
         process = subprocess.Popen(
-            ["python", script],
+            ["python", "-u", script],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
@@ -31,47 +32,60 @@ def run_agent(name, script):
         return None
 
 def stream_output(name, process, color):
-    try:
-        for line in process.stdout:
-            line = line.strip()
-            if line:
-                console.print(f"[{color}][{name}][/{color}] {line}")
-    except:
-        pass
+    def read_stdout():
+        try:
+            for line in process.stdout:
+                line = line.strip()
+                if line:
+                    console.print(f"[{color}][{name}][/{color}] {line}")
+        except Exception:
+            pass
+            
+    def read_stderr():
+        try:
+            for line in process.stderr:
+                line = line.strip()
+                if line:
+                    console.print(f"[bold red][{name} ERR][/bold red] {line}")
+        except Exception:
+            pass
+
+    threading.Thread(target=read_stdout, daemon=True).start()
+    threading.Thread(target=read_stderr, daemon=True).start()
 
 def read_chat_log():
     try:
         with open("chat_log.json", "r") as f:
             return json.load(f)
-    except:
+    except Exception:
         return []
 
 def read_signal():
     try:
         with open("latest_signal.json", "r") as f:
             return json.load(f)
-    except:
+    except Exception:
         return None
 
 def read_risk_decision():
     try:
         with open("risk_decision.json", "r") as f:
             return json.load(f)
-    except:
+    except Exception:
         return None
 
 def read_market_data():
     try:
         with open("market_data.json", "r") as f:
             return json.load(f)
-    except:
+    except Exception:
         return None
 
 def read_open_trades():
     try:
         with open("open_trades.json", "r") as f:
             return json.load(f)
-    except:
+    except Exception:
         return []
 
 def read_trade_log():
@@ -83,14 +97,14 @@ def read_trade_log():
                 if line:
                     trades.append(json.loads(line))
         return trades[-5:]
-    except:
+    except Exception:
         return []
 
 def read_news_data():
     try:
         with open("news_data.json", "r") as f:
             return json.load(f)
-    except:
+    except Exception:
         return None
 
 def read_api_tracker():
@@ -99,7 +113,7 @@ def read_api_tracker():
             data = json.load(f)
             if data.get("date") == datetime.now().strftime("%Y-%m-%d"):
                 return data.get("tokens_saved", 0)
-    except:
+    except Exception:
         pass
     return 0
 
@@ -123,7 +137,7 @@ def read_profit_trajectory():
         rows = c.fetchall()
         conn.close()
         return [r[0] for r in reversed(rows)]
-    except:
+    except Exception:
         return []
 
 def build_dashboard():
@@ -134,7 +148,7 @@ def build_dashboard():
     lines.append(f"         {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     lines.append("=" * 70)
 
-    # Agent Status
+    # Agent Status (from processes)
     lines.append("")
     lines.append("[ AGENT STATUS ]")
     lines.append("-" * 70)
@@ -150,6 +164,7 @@ def build_dashboard():
         ("StrategyAgent",      "strategy_agent.py"),
         ("RiskAgent",          "risk_agent.py"),
         ("ExecutionAgent",     "execution_agent.py"),
+        ("SupervisorAgent",    "supervisor_agent.py"),
     ]
     for name, script in agent_list:
         proc   = processes.get(name)
@@ -178,7 +193,7 @@ def build_dashboard():
             f"Min Conf: {sess.get('min_confidence',55)}% | "
             f"Lot x{sess.get('lot_multiplier',1.0)}")
         lines.append(f"  {sess.get('description','')}")
-    except:
+    except Exception:
         lines.append("  Waiting for session data...")
 
     # News Status
@@ -225,7 +240,7 @@ def build_dashboard():
             f"Lot Adjust: {interp.get('lot_adjustment', 1.0)}x")
         lines.append(
             f"  Guidance:    {interp.get('guidance', 'N/A')}")
-    except:
+    except Exception:
         lines.append("  Waiting for Fear and Greed data...")
 
     # Live Prices
@@ -289,7 +304,8 @@ def build_dashboard():
         try:
             with open("session_data.json", "r") as f:
                 current_sess = json.load(f).get('session', "CLOSED")
-        except: pass
+        except Exception:
+            current_sess = "CLOSED"
         
         if current_sess in reflections:
             override = reflections[current_sess]
@@ -299,7 +315,7 @@ def build_dashboard():
             lines.append(f"  Confidence Set to: {override.get('min_confidence','')}% | Lot Scaler: {override.get('lot_multiplier','')}x")
         else:
             lines.append("  No dynamic overrides applied to current session.")
-    except:
+    except Exception:
         lines.append("  Waiting for Meta-Evaluator to analyze Black Box...")
 
     # Performance Panel
@@ -327,7 +343,7 @@ def build_dashboard():
             spark = generate_sparkline(profits)
             total = sum(profits)
             lines.append(f"  P/L Trajectory (15): {spark} ${total:.2f}")
-    except:
+    except Exception:
         lines.append("  Waiting for performance data...")
 
     # Open Trades
@@ -378,6 +394,9 @@ def build_dashboard():
             message = message[:57] + "..."
         lines.append(f"  [{time_str[11:19]}] {agent:<22} {message}")
 
+    # Heartbeat Panel
+    lines.extend(build_heartbeat_panel())
+
     lines.append("")
     lines.append("=" * 70)
     lines.append("  Press CTRL+C to stop all agents")
@@ -386,15 +405,41 @@ def build_dashboard():
 
     return "\n".join(lines)
 
+def build_heartbeat_panel():
+    lines = []
+    lines.append("")
+    lines.append("[ AGENT HEARTBEATS ]")
+    lines.append("-" * 70)
+    try:
+        heartbeats = get_agent_heartbeats()
+        if heartbeats:
+            for hb in heartbeats:
+                agent = hb["agent"]
+                status = hb["status"]
+                # Handle both RAM (timestamp) and DB (last_seen) formats
+                last_seen = hb.get("last_seen") or hb.get("timestamp", "N/A")
+                if isinstance(last_seen, float):
+                    from datetime import datetime
+                    last_seen = datetime.fromtimestamp(last_seen).strftime("%Y-%m-%d %H:%M:%S")
+                errors = hb.get("error_count", 0)
+                icon = "[OK]" if status == "ALIVE" else "[!!]"
+                err_str = f" ERR:{errors}" if errors > 0 else ""
+                lines.append(f"  {icon} {agent:<25} {status:<8} {last_seen} {err_str}")
+        else:
+            lines.append("  No heartbeat data yet")
+    except Exception as e:
+        lines.append(f"  Error reading heartbeats: {e}")
+    return lines
+
 def main():
     console.clear()
     console.print("[bold cyan]AGI TRADING LAB - STARTING UP[/bold cyan]")
     console.print("")
-    console.print("Starting all 6 agents...")
-    console.print("")
-
+    init_db()
+    console.print("[green]SQLite database initialized[/green]")
     agents = [
         ("DataAgent",          "data_agent.py",          "cyan"),
+        ("FearGreedAgent",     "fear_greed_agent.py",    "bright_magenta"),
         ("NotificationAgent",  "notification_agent.py",  "blue"),
         ("DerivAgent",         "deriv_agent.py",         "bright_cyan"),
         ("NewsAgent",          "news_agent.py",          "red"),
@@ -404,7 +449,13 @@ def main():
         ("StrategyAgent",      "strategy_agent.py",      "green"),
         ("RiskAgent",          "risk_agent.py",          "yellow"),
         ("ExecutionAgent",     "execution_agent.py",     "magenta"),
+        ("SupervisorAgent",    "supervisor_agent.py",    "bright_white"),
+        ("DiagnosisAgent",     "diagnosis_agent.py",     "dark_orange"),
+        ("ORBMonitor",         "orb_monitor.py",         "bright_blue"),
     ]
+
+    console.print(f"Starting all {len(agents)} agents...")
+    console.print("")
 
     for name, script, color in agents:
         console.print(f"  Starting [bold {color}]{name}[/bold {color}]...")
@@ -426,8 +477,40 @@ def main():
     console.print("Switching to dashboard in 5 seconds...")
     time.sleep(5)
 
+    # Circuit breaker: track restart counts per agent
+    restart_counts = {}
+    MAX_RESTARTS = 5
+
     try:
         while True:
+            # Auto-restart crashed agents with circuit breaker
+            for name, script, color in agents:
+                proc = processes.get(name)
+                if proc and proc.poll() is not None:
+                    current_count = restart_counts.get(name, 0)
+                    
+                    if current_count >= MAX_RESTARTS:
+                        logger.error(f"Circuit breaker: {name} exceeded {MAX_RESTARTS} restarts. Skipping.")
+                        console.print(f"[bold red]Circuit breaker: {name} stopped after {MAX_RESTARTS} restarts[/bold red]")
+                        continue
+                    
+                    # Exponential backoff: 15s, 30s, 60s, 120s, 240s
+                    backoff = min(240, 15 * (2 ** current_count))
+                    console.print(f"[yellow]Agent {name} died. Restart #{current_count + 1} in {backoff}s...[/yellow]")
+                    time.sleep(backoff)
+                    
+                    new_proc = run_agent(name, script)
+                    if new_proc:
+                        thread = threading.Thread(
+                            target=stream_output,
+                            args=(name, new_proc, color),
+                            daemon=True
+                        )
+                        thread.start()
+                        processes[name] = new_proc
+                        restart_counts[name] = current_count + 1
+                        console.print(f"[green]Agent {name} restarted (attempt {current_count + 1})[/green]")
+            
             os.system("cls")
             dashboard = build_dashboard()
             print(dashboard)
@@ -440,7 +523,7 @@ def main():
             try:
                 process.terminate()
                 console.print(f"  Stopped {name}")
-            except:
+            except Exception:
                 pass
         console.print("")
         console.print("[bold green]All agents stopped. Goodbye.[/bold green]")

@@ -7,9 +7,14 @@
 import MetaTrader5 as mt5
 import json
 import time
+import os
 from datetime import datetime, timedelta
 from filelock import FileLock
 from config import CHAT_LOG, MONTHLY_TARGETS, STARTING_BALANCE
+from state_manager import heartbeat
+from logging_setup import setup_logger, start_health_server
+
+logger = setup_logger("PerformanceTracker")
 
 def post_to_chat(message):
     try:
@@ -97,11 +102,11 @@ def save_reflection(reflection_text, stats):
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
     try:
-        with FileLock("self_reflection.json.lock", timeout=5):
-            with open("self_reflection.json", "w") as f:
+        with FileLock("coach_reflection.json.lock", timeout=5):
+            with open("coach_reflection.json", "w") as f:
                 json.dump(data, f, indent=2)
     except Exception as e:
-        print(f"Error saving reflection: {e}")
+        logger.error(f"Error saving reflection: {e}")
 
 def update_daily_summary():
     account_info = mt5.account_info()
@@ -122,16 +127,24 @@ def update_daily_summary():
                 trades_today += 1
                 
     target_percent = MONTHLY_TARGETS.get(1, 50)
-    target_profit = STARTING_BALANCE * (target_percent / 100)
-    current_total_profit = current_balance - STARTING_BALANCE
+    # Use actual starting balance from account if available, else config
+    actual_starting_balance = getattr(update_daily_summary, '_starting_balance', None)
+    if actual_starting_balance is None:
+        actual_starting_balance = current_balance - profit_today  # Approximate
+        update_daily_summary._starting_balance = actual_starting_balance
+    
+    target_profit = actual_starting_balance * (target_percent / 100)
+    current_total_profit = current_balance - actual_starting_balance
     progress_percent = round((current_total_profit / target_profit) * 100, 1) if target_profit > 0 else 0
+    # Cap progress at reasonable bounds
+    progress_percent = max(-1000, min(1000, progress_percent))
     target_hit = current_total_profit >= target_profit
     
     summary = {
         "date": now.strftime("%Y-%m-%d"),
         "trading_month": 1,
         "target_percent": target_percent,
-        "starting_balance": STARTING_BALANCE,
+        "starting_balance": actual_starting_balance,
         "current_balance": current_balance,
         "profit_today": round(profit_today, 2),
         "progress_percent": progress_percent,
@@ -146,38 +159,41 @@ def update_daily_summary():
         pass
 
 def run():
-    print("=" * 55)
-    print("PERFORMANCE TRACKER - PHASE 3")
-    print("AI Self-Reflection Loop Active")
-    print("=" * 55)
+    logger.info("PerformanceTracker started")
+    start_health_server("PerformanceTracker", 8089)
     
     if not mt5.initialize():
-        print("ERROR: Could not connect to MetaTrader 5")
+        logger.error("ERROR: Could not connect to MetaTrader 5")
         return
 
     last_reflection = 0
 
+    _last_hb = 0
     while True:
         try:
+            now = time.time()
+            if now - _last_hb >= 30:
+                heartbeat("PerformanceTracker", pid=os.getpid())
+                _last_hb = now
             # High-Frequency Balance Poller (15s)
             update_daily_summary()
 
             # Low-Frequency Self-Reflection (4 hours)
             if time.time() - last_reflection > 14400:
-                print(f"[{datetime.now().strftime('%H:%M:%S')}] Analyzing MT5 Trade History...")
+                logger.info(f"[{datetime.now().strftime('%H:%M:%S')}] Analyzing MT5 Trade History...")
                 perf = get_recent_performance(days=3)
                 
                 reflection = generate_reflection(perf)
                 save_reflection(reflection, perf)
                 
                 if perf:
-                    print(f"  Win Rate: {perf['win_rate']}% | PnL: ${perf['total_profit']}")
+                    logger.info(f"  Win Rate: {perf['win_rate']}% | PnL: ${perf['total_profit']}")
                     if perf['worst_symbol']:
-                        print(f"  Weakness Identified: {perf['worst_symbol']}")
-                    print(f"  Coach Advice: {reflection}")
+                        logger.info(f"  Weakness Identified: {perf['worst_symbol']}")
+                    logger.info(f"  Coach Advice: {reflection}")
                     post_to_chat(f"Coach Reflection: {reflection}")
                 else:
-                    print("  No recent trades. Monitoring...")
+                    logger.info("  No recent trades. Monitoring...")
                     
                 last_reflection = time.time()
 
@@ -187,7 +203,7 @@ def run():
         except KeyboardInterrupt:
             break
         except Exception as e:
-            print(f"Performance Tracker Error: {e}")
+            logger.error(f"Performance Tracker Error: {e}")
             time.sleep(60)
 
     mt5.shutdown()

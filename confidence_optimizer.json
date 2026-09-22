@@ -1,0 +1,24 @@
+{
+  "adjustments": {
+    "LONDON": {
+      "Volatility 75 Index": {
+        "adjustment": -5,
+        "win_rate": 98.8,
+        "trades": 85
+      },
+      "GBPUSD": {
+        "adjustment": -5,
+        "win_rate": 98.0,
+        "trades": 49
+      },
+      "EURUSD": {
+        "adjustment": 0,
+        "win_rate": 0.0,
+        "trades": 4
+      }
+    }
+  },
+  "last_update": "2026-07-28 10:39:46",
+  "trade_count": 138,
+  "analysis_period_days": 180
+}

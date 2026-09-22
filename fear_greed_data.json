@@ -1,16 +1,16 @@
 {
   "fear_greed": {
-    "value": 8,
-    "label": "Extreme Fear",
-    "timestamp": "1775001600",
-    "fetched_at": "2026-04-01 09:33:22"
+    "value": 78,
+    "label": "Extreme Greed",
+    "timestamp": "1790035200",
+    "fetched_at": "2026-09-22 10:20:20"
   },
   "interpretation": {
-    "sentiment": "EXTREME_FEAR",
-    "crypto_bias": "POTENTIAL_BUY",
+    "sentiment": "EXTREME_GREED",
+    "crypto_bias": "CAUTION_OVERHEATED",
     "risk_level": "HIGH",
-    "guidance": "Extreme fear - markets may be oversold, contrarian buy opportunity but high risk",
-    "lot_adjustment": 0.7
+    "guidance": "Extreme greed - markets overheated, avoid buying tops, watch for reversal",
+    "lot_adjustment": 0.8
   },
-  "updated": "2026-04-01 09:33:22"
+  "updated": "2026-09-22 10:20:20"
 }

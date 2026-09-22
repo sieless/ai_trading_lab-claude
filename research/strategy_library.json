@@ -1,0 +1,303 @@
+[
+  {
+    "repo_name": "kernc/backtesting.py",
+    "url": "https://github.com/kernc/backtesting.py",
+    "stars": 8692,
+    "description": "\ud83d\udd0e \ud83d\udcc8 \ud83d\udc0d \ud83d\udcb0  Backtest trading strategies in Python.",
+    "language": "Python",
+    "topics": [
+      "trading",
+      "trading-strategies",
+      "trading-algorithms",
+      "trading-simulator",
+      "backtesting",
+      "backtesting-trading-strategies",
+      "backtesting-engine",
+      "backtesting-frameworks",
+      "investment",
+      "investing",
+      "investment-strategies",
+      "forex",
+      "forex-trading",
+      "stocks",
+      "algorithmic-trading",
+      "framework",
+      "financial-markets",
+      "hacktoberfest",
+      "algo-trading",
+      "finance"
+    ],
+    "indicators": [
+      "sma"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "sell",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:19.167552",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642786"
+  },
+  {
+    "repo_name": "yasinkuyu/binance-trader",
+    "url": "https://github.com/yasinkuyu/binance-trader",
+    "stars": 2738,
+    "description": "\ud83d\udcb0 Cryptocurrency Trading Bot for Binance (Experimental)",
+    "language": "Python",
+    "topics": [
+      "bitcoin",
+      "binance",
+      "cryptocurrency",
+      "trade",
+      "btc",
+      "arbitrage"
+    ],
+    "indicators": [
+      "macd"
+    ],
+    "strategy_elements": [
+      "sell",
+      "stop.?loss",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:03.198565",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642844"
+  },
+  {
+    "repo_name": "blankly-finance/blankly",
+    "url": "https://github.com/blankly-finance/blankly",
+    "stars": 2463,
+    "description": "\ud83d\ude80 \ud83d\udcb8  Easily build, backtest and deploy your algo in just a few lines of code. Trade stocks, cryptos, and forex across exchanges w/ one package.",
+    "language": "Python",
+    "topics": [
+      "cryptocurrency",
+      "bot-framework",
+      "investment",
+      "bots",
+      "bot",
+      "coinbase",
+      "binance",
+      "blankly",
+      "stocks",
+      "platform",
+      "framework",
+      "trading",
+      "trading-bot",
+      "trading-strategies",
+      "python",
+      "crypto",
+      "algotrading"
+    ],
+    "indicators": [
+      "macd",
+      "rsi"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "sell",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:06.018278",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642848"
+  },
+  {
+    "repo_name": "hudson-and-thames/mlfinlab",
+    "url": "https://github.com/hudson-and-thames/mlfinlab",
+    "stars": 4880,
+    "description": "MlFinLab helps portfolio managers and traders who want to leverage the power of machine learning by providing reproducible, interpretable, and easy to use tools. ",
+    "language": "Python",
+    "topics": [
+      "machine-learning",
+      "trading",
+      "investing",
+      "research",
+      "finance",
+      "python",
+      "algorithmic-trading",
+      "quantitative-finance",
+      "financial-machine-learning",
+      "portfolio-management",
+      "portfolio-optimization"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:50.488133",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642856"
+  },
+  {
+    "repo_name": "edtechre/pybroker",
+    "url": "https://github.com/edtechre/pybroker",
+    "stars": 3453,
+    "description": "Algorithmic Trading in Python with Machine Learning",
+    "language": "Python",
+    "topics": [
+      "algotrading",
+      "backtesting",
+      "machine-learning",
+      "python",
+      "trading",
+      "quantitative-finance",
+      "stocks",
+      "framework",
+      "investment",
+      "ai",
+      "artificial-intelligence",
+      "algorithmic-trading",
+      "data-science",
+      "finance",
+      "trading-strategies",
+      "crypto",
+      "cryptocurrency"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "long",
+      "position",
+      "stop.?loss",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:53.020454",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642859"
+  },
+  {
+    "repo_name": "robertmartin8/MachineLearningStocks",
+    "url": "https://github.com/robertmartin8/MachineLearningStocks",
+    "stars": 1955,
+    "description": "Using python and scikit-learn to make stock predictions",
+    "language": "Python",
+    "topics": [
+      "stock-prediction",
+      "machine-learning",
+      "scikit-learn",
+      "python",
+      "yahoo-finance",
+      "stock",
+      "historical-stock-fundamentals",
+      "quantitative-finance",
+      "algorithmic-trading",
+      "trading",
+      "sklearn",
+      "tutorial",
+      "guide",
+      "data-science",
+      "stock-prices"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "long",
+      "short",
+      "strategy",
+      "trailing",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:55.728897",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642862"
+  },
+  {
+    "repo_name": "je-suis-tm/quant-trading",
+    "url": "https://github.com/je-suis-tm/quant-trading",
+    "stars": 10376,
+    "description": "Python quantitative trading strategies including VIX Calculator, Pattern Recognition, Commodity Trading Advisor, Monte Carlo, Options Straddle, Shooting Star, London Breakout, Heikin-Ashi, Pair Trading, RSI, Bollinger Bands, Parabolic SAR, Dual Thrust, Awesome, MACD",
+    "language": "Python",
+    "topics": [
+      "trading-strategies",
+      "quantitative-trading",
+      "trading-bot",
+      "quantitative-finance",
+      "algorithmic-trading",
+      "macd",
+      "statistical-arbitrage",
+      "bollinger-bands",
+      "momentum-trading-strategy",
+      "options-trading",
+      "options-strategies",
+      "commodity-trading",
+      "quant",
+      "trading-algorithms",
+      "trading-systems",
+      "trading-strategy",
+      "momentum-strategy",
+      "quantitative-trading-strategies",
+      "quantimental-analysis",
+      "pair-trading"
+    ],
+    "indicators": [
+      "bollinger_bands",
+      "heikin_ashi",
+      "macd",
+      "parabolic_sar",
+      "rsi",
+      "sma",
+      "stochastic"
+    ],
+    "strategy_elements": [
+      "long",
+      "position",
+      "short",
+      "signal",
+      "stop.?loss",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:29.473558",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642866"
+  },
+  {
+    "repo_name": "AI4Finance-Foundation/FinRL-Trading",
+    "url": "https://github.com/AI4Finance-Foundation/FinRL-Trading",
+    "stars": 3468,
+    "description": "FinRL-X: An AI-Native Modular Infrastructure for Quantitative Trading",
+    "language": "Python",
+    "topics": [
+      "deep-reinforcement-learning",
+      "stock-trading",
+      "a2c-algorithm",
+      "ppo",
+      "ddpg",
+      "ensemble-strategy",
+      "stock-trading-strategy",
+      "automated-stock-trading",
+      "sharpe-ratio",
+      "finrl",
+      "portfolio",
+      "portfolio-allocation",
+      "stock-selection",
+      "finrl-x"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "signal",
+      "stop.?loss",
+      "strategy",
+      "trailing"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:32.144894",
+    "status": "approved",
+    "approved_at": "2026-07-22T12:33:51.642869"
+  }
+]

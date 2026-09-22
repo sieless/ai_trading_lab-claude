@@ -1,8 +1,120 @@
 import requests
 import json
 import time
+import os
+import subprocess
 from datetime import datetime
+from filelock import FileLock
 from config import CHAT_LOG, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+from state_manager import heartbeat, get_agent_heartbeats
+from logging_setup import setup_logger, start_health_server
+
+logger = setup_logger("NotificationAgent")
+
+_PAUSED = False
+_last_update_id = 0
+
+
+def get_updates():
+    global _last_update_id
+    if not TELEGRAM_BOT_TOKEN:
+        return []
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
+    try:
+        resp = requests.get(url, params={"offset": _last_update_id + 1, "timeout": 5}, timeout=10)
+        data = resp.json()
+        if data.get("ok"):
+            updates = data.get("result", [])
+            for u in updates:
+                _last_update_id = u["update_id"]
+            return updates
+    except Exception as e:
+        logger.error(f"getUpdates error: {e}")
+    return []
+
+
+def handle_command(text: str) -> str:
+    global _PAUSED
+    cmd = text.strip().lower()
+
+    if cmd == "/status":
+        lines = ["<b>AGI Trading Lab Status</b>\n"]
+        try:
+            with open("logs/daily_summary.json") as f:
+                perf = json.load(f)
+                lines.append(f"Balance: ${perf.get('current_balance', 0):.2f}")
+                lines.append(f"Profit Today: ${perf.get('profit_today', 0):.2f}")
+                lines.append(f"Progress: {perf.get('progress_percent', 0)}%")
+        except:
+            lines.append("Balance: N/A")
+        try:
+            with open("open_trades.json") as f:
+                trades = json.load(f)
+                lines.append(f"Open Trades: {len(trades)}")
+        except:
+            lines.append("Open Trades: 0")
+        hb = get_agent_heartbeats()
+        alive = sum(1 for h in hb if h["status"] == "ALIVE") if hb else 0
+        lines.append(f"Agents: {alive}/~12 alive")
+        lines.append(f"Paused: {_PAUSED}")
+        return "\n".join(lines)
+
+    elif cmd == "/pause":
+        _PAUSED = True
+        with FileLock("paused.lock", timeout=3):
+            with open("paused.flag", "w") as f:
+                f.write("1")
+        return "<b>System PAUSED</b>\nNo new signals will be generated."
+
+    elif cmd == "/resume":
+        _PAUSED = False
+        try:
+            os.remove("paused.flag")
+        except:
+            pass
+        return "<b>System RESUMED</b>\nSignal generation active."
+
+    elif cmd == "/closeall":
+        try:
+            with open("close_all.flag", "w") as f:
+                f.write("1")
+            return "<b>EMERGENCY</b>\nClose all flag set. ExecutionAgent will close all positions."
+        except Exception as e:
+            return f"Error: {e}"
+
+    elif cmd == "/risk":
+        lines = ["<b>Risk Dashboard</b>\n"]
+        try:
+            with open("risk_decision.json") as f:
+                rd = json.load(f)
+                metrics = rd.get("risk_metrics", {})
+                kelly = metrics.get("kelly", {})
+                var = metrics.get("var", {})
+                lines.append(f"Kelly: {kelly.get('kelly_fraction', 'N/A')}")
+                lines.append(f"VaR95: {var.get('var_95', 'N/A')}")
+                lines.append(f"Regime: {metrics.get('regime', 'N/A')}")
+        except:
+            lines.append("Risk data: N/A")
+        return "\n".join(lines)
+
+    elif cmd == "/llmusage":
+        lines = ["<b>LLM Usage</b>\n"]
+        try:
+            with open("api_tracker.json") as f:
+                data = json.load(f)
+                lines.append(f"Tokens saved: {data.get('tokens_saved', 0)}")
+        except:
+            lines.append("No LLM usage data")
+        return "\n".join(lines)
+
+    elif cmd == "/version":
+        try:
+            sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL).decode().strip()
+        except:
+            sha = "unknown"
+        return f"<b>Version</b>\nCommit: {sha}\nBuild: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+
+    return f"Unknown command: {cmd}\nAvailable: /status /pause /resume /closeall /risk /llmusage /version"
 
 
 def send_telegram(message):
@@ -17,17 +129,18 @@ def send_telegram(message):
         if response.status_code == 200:
             return True
         else:
-            print(f"  Telegram error: {response.text}")
+            logger.error(f"Telegram error: {response.text}")
             return False
     except Exception as e:
-        print(f"  Telegram error: {e}")
+        logger.error(f"Telegram error: {e}")
         return False
 
 
 def read_risk_decision():
     try:
-        with open("risk_decision.json", "r") as f:
-            return json.load(f)
+        with FileLock("risk_decision.json.lock", timeout=5):
+            with open("risk_decision.json", "r") as f:
+                return json.load(f)
     except:
         return None
 
@@ -42,22 +155,30 @@ def read_performance():
 
 def read_chat():
     try:
-        with open(CHAT_LOG, "r") as f:
-            return json.load(f)
+        with FileLock(f"{CHAT_LOG}.lock", timeout=5):
+            with open(CHAT_LOG, "r") as f:
+                return json.load(f)
     except:
         return []
 
 
 def post_to_chat(message):
-    chat = read_chat()
-    chat.append({
-        "agent":   "NotificationAgent",
-        "message": message,
-        "time":    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    })
-    chat = chat[-50:]
-    with open(CHAT_LOG, "w") as f:
-        json.dump(chat, f, indent=2)
+    try:
+        with FileLock(f"{CHAT_LOG}.lock", timeout=5):
+            try:
+                with open(CHAT_LOG, "r") as f:
+                    chat = json.load(f)
+            except (FileNotFoundError, json.JSONDecodeError):
+                chat = []
+            chat.append({
+                "agent":   "NotificationAgent",
+                "message": message,
+                "time":    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            })
+            with open(CHAT_LOG, "w") as f:
+                json.dump(chat[-50:], f, indent=2)
+    except:
+        pass
 
 
 def format_approved_message(decision):
@@ -117,18 +238,15 @@ def format_target_hit_message(perf):
 
 
 def run():
-    print("=" * 50)
-    print("NOTIFICATION AGENT - FINAL VERSION")
-    print("Sending alerts to your Telegram")
-    print("=" * 50)
-    print()
+    logger.info("NotificationAgent started")
+    start_health_server("NotificationAgent", 8091)
 
     # Wait for other agents to start and create their files
-    print("Waiting 20 seconds for other agents to initialise...")
+    logger.info("Waiting 20 seconds for other agents to initialise...")
     time.sleep(20)
 
     # Send startup message
-    print("Sending startup message to Telegram...")
+    logger.info("Sending startup message to Telegram...")
     success = send_telegram(
         "<b>AGI Trading Lab Started</b>\n\n"
         "All agents are now running.\n"
@@ -141,20 +259,23 @@ def run():
     )
 
     if success:
-        print("  Startup message sent - check your Telegram")
+        logger.info("Startup message sent - check your Telegram")
     else:
-        print("  Could not send - check token and chat ID in config.py")
+        logger.error("Could not send - check token and chat ID in config.py")
 
-    print()
-    print("Press CTRL+C to stop")
-    print()
+    logger.info("Press CTRL+C to stop")
 
     last_decision_time  = None
     last_target_alert   = None
     target_alerted      = False
 
+    _last_hb = 0
     while True:
         try:
+            now = time.time()
+            if now - _last_hb >= 30:
+                heartbeat("NotificationAgent", pid=os.getpid())
+                _last_hb = now
             # Check risk decision
             decision = read_risk_decision()
 
@@ -167,28 +288,26 @@ def run():
 
                     if approved:
                         message = format_approved_message(decision)
-                        print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                              f"Sending APPROVED alert...")
+                        logger.info(f"[{datetime.now().strftime('%H:%M:%S')}] "
+                                    f"Sending APPROVED alert...")
                         if send_telegram(message):
-                            print("  Sent to your phone")
+                            logger.info("Sent to your phone")
                             post_to_chat(
                                 "Telegram alert sent: APPROVED trade")
-                        print()
 
                     else:
                         signal     = decision.get("signal", {})
                         confidence = signal.get("confidence", 0)
                         if confidence >= 55:
                             message = format_rejected_message(decision)
-                            print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                                  f"Sending REJECTED alert...")
+                            logger.info(f"[{datetime.now().strftime('%H:%M:%S')}] "
+                                        f"Sending REJECTED alert...")
                             if send_telegram(message):
-                                print("  Sent to your phone")
-                            print()
+                                logger.info("Sent to your phone")
                         else:
-                            print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                                  f"Silent reject "
-                                  f"(confidence {confidence}%)")
+                            logger.info(f"[{datetime.now().strftime('%H:%M:%S')}] "
+                                        f"Silent reject "
+                                        f"(confidence {confidence}%)")
 
             # Check daily target
             perf = read_performance()
@@ -198,20 +317,29 @@ def run():
 
                 if target_hit and last_target_alert != today:
                     last_target_alert = today
-                    print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-                          f"DAILY TARGET HIT - Sending alert...")
+                    logger.info(f"[{datetime.now().strftime('%H:%M:%S')}] "
+                                f"DAILY TARGET HIT - Sending alert...")
                     message = format_target_hit_message(perf)
                     if send_telegram(message):
-                        print("  Target hit alert sent to your phone")
-                    print()
+                        logger.info("Target hit alert sent to your phone")
+
+            # Phase 6: Poll for Telegram commands
+            for update in get_updates():
+                msg = update.get("message", {})
+                chat_id = msg.get("chat", {}).get("id")
+                text = msg.get("text", "")
+                if chat_id and int(chat_id) == int(TELEGRAM_CHAT_ID) and text.startswith("/"):
+                    logger.info(f"Telegram command: {text}")
+                    reply = handle_command(text)
+                    send_telegram(reply)
 
             time.sleep(10)
 
         except KeyboardInterrupt:
-            print("\nNotification Agent stopped by user")
+            logger.info("NotificationAgent stopped")
             break
         except Exception as e:
-            print(f"Error: {e}")
+            logger.error(f"Error: {e}")
             time.sleep(10)
 
 

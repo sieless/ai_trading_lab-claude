@@ -1,33 +1,34 @@
 # ============================================
-# NEWS AGENT - PHASE 3 (LLM RAG)
-# Fetches live news and uses Gemini AI to
-# analytically determine sentiment and impact.
+# NEWS AGENT - V2 (NVIDIA NIM)
+# Fetches live news, analyzes with AI,
+# falls back to rule-based sentiment
 # ============================================
 
 import requests
 import json
 import time
+import os
 from datetime import datetime
 from filelock import FileLock
-from google import genai
 from pydantic import BaseModel
-from config import NEWS_API_KEY, GEMINI_API_KEY, CHAT_LOG
+from config import NEWS_API_KEY, CHAT_LOG
+from ai_client import get_ai_client
+from state_manager import heartbeat
+from logging_setup import setup_logger, start_health_server
 
-# Initialize Gemini Client for News Analysis
-client = genai.Client(api_key=GEMINI_API_KEY)
+logger = setup_logger("NewsAgent")
 
 class NewsAnalysis(BaseModel):
-    impact_level: str          # "LOW", "MEDIUM", "HIGH", "EXTREME"
-    safe_to_trade: bool        # False if impact is HIGH or EXTREME
-    sentiment_score: int       # 0 (Extreme Bearish) to 100 (Extreme Bullish)
-    sentiment_label: str       # "BEARISH", "NEUTRAL", "BULLISH"
-    reason: str                # One sentence summarizing the market mood
+    impact_level: str
+    safe_to_trade: bool
+    sentiment_score: int
+    sentiment_label: str
+    reason: str
 
 def fetch_financial_news():
-    """Fetches top financial headlines using NewsAPI."""
     if not NEWS_API_KEY or NEWS_API_KEY == "your_news_api_key":
         return []
-    
+
     url = f"https://newsapi.org/v2/top-headlines?category=business&language=en&apiKey={NEWS_API_KEY}"
     try:
         response = requests.get(url, timeout=10)
@@ -35,22 +36,68 @@ def fetch_financial_news():
         if data.get("status") == "ok":
             return [article["title"] for article in data.get("articles", [])[:15]]
     except Exception as e:
-        print(f"Error fetching news: {e}")
+        logger.error(f"Error fetching news: {e}")
     return []
 
-def analyze_news_with_llm(headlines):
-    """Passes headlines to Gemini for RAG sentiment analysis."""
+def rule_based_sentiment(headlines):
     if not headlines:
         return NewsAnalysis(
-            impact_level="LOW", 
-            safe_to_trade=True, 
-            sentiment_score=50, 
-            sentiment_label="NEUTRAL", 
-            reason="No recent news data available."
+            impact_level="LOW",
+            safe_to_trade=True,
+            sentiment_score=50,
+            sentiment_label="NEUTRAL",
+            reason="No news data available"
         )
 
+    text = " ".join(headlines).lower()
+    bearish_words = ["crash", "decline", "recession", "inflation", "war", "crisis",
+                     "drop", "fall", "bear", "loss", "tariff", "sanction"]
+    bullish_words = ["growth", "rally", "boom", "profit", "record", "surge",
+                     "gain", "bull", "recovery", "expansion", "innovation"]
+
+    bearish_count = sum(1 for w in bearish_words if w in text)
+    bullish_count = sum(1 for w in bullish_words if w in text)
+
+    net = bullish_count - bearish_count
+    total = bearish_count + bullish_count
+
+    if total == 0:
+        return NewsAnalysis(
+            impact_level="LOW", safe_to_trade=True,
+            sentiment_score=50, sentiment_label="NEUTRAL",
+            reason="No market-sensitive keywords detected"
+        )
+
+    score = 50 + net * 5
+    score = max(0, min(100, score))
+
+    if score > 65:
+        label = "BULLISH"
+    elif score < 35:
+        label = "BEARISH"
+    else:
+        label = "NEUTRAL"
+
+    impact = "LOW"
+    if abs(net) >= 3:
+        impact = "MEDIUM"
+    if abs(net) >= 5:
+        impact = "HIGH"
+
+    safe = impact not in ["HIGH", "EXTREME"]
+
+    return NewsAnalysis(
+        impact_level=impact, safe_to_trade=safe,
+        sentiment_score=score, sentiment_label=label,
+        reason=f"Rule-based: {bullish_count} bullish / {bearish_count} bearish signals"
+    )
+
+def analyze_news_with_ai(headlines):
+    if not headlines:
+        return rule_based_sentiment(headlines)
+
     headlines_text = "\n".join([f"- {h}" for h in headlines])
-    
+
     prompt = f"""You are a top-tier macroeconomic quantitative analyst.
 Analyze the following current financial headlines:
 
@@ -65,23 +112,19 @@ Task: Determine the overall market sentiment for Forex and Crypto markets.
 
 Output strictly in the requested JSON format."""
 
-    try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-            config={
-                "response_mime_type": "application/json",
-                "response_schema": NewsAnalysis,
-            },
-        )
-        return NewsAnalysis.model_validate_json(response.text)
-    except Exception as e:
-        print(f"LLM News Analysis Error: {e}")
-        return NewsAnalysis(
-            impact_level="UNKNOWN", safe_to_trade=True, 
-            sentiment_score=50, sentiment_label="NEUTRAL", 
-            reason="Failed to analyze news via AI."
-        )
+    ai_client = get_ai_client()
+    result = ai_client.generate_structured(
+        prompt=prompt,
+        schema=NewsAnalysis,
+        temperature=0.1,
+        max_tokens=256
+    )
+
+    if result is not None:
+        return result
+
+    logger.warning("AI unavailable - using rule-based sentiment")
+    return rule_based_sentiment(headlines)
 
 def save_news_data(analysis, headlines):
     data = {
@@ -97,13 +140,13 @@ def save_news_data(analysis, headlines):
         "headlines": [{"title": h} for h in headlines[:5]],
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
-    
+
     try:
         with FileLock("news_data.json.lock", timeout=5):
             with open("news_data.json", "w") as f:
                 json.dump(data, f, indent=2)
     except Exception as e:
-        print(f"Error saving news data: {e}")
+        logger.error(f"Error saving news data: {e}")
 
 def post_to_chat(message):
     try:
@@ -119,37 +162,50 @@ def post_to_chat(message):
     except: pass
 
 def run():
-    print("=" * 55)
-    print("NEWS AGENT - PHASE 3 (LLM RAG ACTIVE)")
-    print("AI-Driven Macro Sentiment Analysis")
-    print("=" * 55)
-    
+    logger.info("NewsAgent started")
+    start_health_server("NewsAgent", 8086)
+
+    _last_hb = 0
+    _last_fetch = 0
+    FETCH_INTERVAL = 3600  # 1 hour between news updates
+
     while True:
         try:
-            print(f"[{datetime.now().strftime('%H:%M:%S')}] Fetching global headlines...")
-            headlines = fetch_financial_news()
-            
-            if headlines:
-                print(f"  Fetched {len(headlines)} headlines. Analyzing with Gemini...")
-                analysis = analyze_news_with_llm(headlines)
-                
+            now = time.time()
+            if now - _last_hb >= 30:
+                heartbeat("NewsAgent", pid=os.getpid())
+                _last_hb = now
+
+            if now - _last_fetch >= FETCH_INTERVAL:
+                logger.info(f"[{datetime.now().strftime('%H:%M:%S')}] Fetching global headlines...")
+                headlines = fetch_financial_news()
+
+                if headlines:
+                    logger.info(f"  Fetched {len(headlines)} headlines. Analyzing with AI...")
+                else:
+                    logger.info(f"  No headlines from API. Using fallback.")
+
+                analysis = analyze_news_with_ai(headlines)
                 save_news_data(analysis, headlines)
-                
-                print(f"  Impact:    {analysis.impact_level} (Safe: {analysis.safe_to_trade})")
-                print(f"  Sentiment: {analysis.sentiment_label} ({analysis.sentiment_score}/100)")
-                print(f"  Reason:    {analysis.reason}\n")
-                
-                post_to_chat(f"Macro Sentiment: {analysis.sentiment_label} ({analysis.sentiment_score}/100). Impact: {analysis.impact_level}. {analysis.reason}")
-            else:
-                print(f"  No headlines fetched. API Key missing or exhausted.")
-            
-            time.sleep(3600) # Check news once per hour
-            
+
+                logger.info(f"  Impact:    {analysis.impact_level} (Safe: {analysis.safe_to_trade})")
+                logger.info(f"  Sentiment: {analysis.sentiment_label} ({analysis.sentiment_score}/100)")
+                logger.info(f"  Reason:    {analysis.reason}")
+
+                post_to_chat(
+                    f"Macro Sentiment: {analysis.sentiment_label} ({analysis.sentiment_score}/100). "
+                    f"Impact: {analysis.impact_level}. {analysis.reason}"
+                )
+                _last_fetch = now
+
+            time.sleep(10)
+
         except KeyboardInterrupt:
             break
         except Exception as e:
-            print(f"News Agent Error: {e}")
-            time.sleep(60)
+            logger.error(f"Error in News Agent: {e}")
+            post_to_chat(f"NEWS ERROR: {e}")
+            time.sleep(10)
 
 if __name__ == "__main__":
     run()

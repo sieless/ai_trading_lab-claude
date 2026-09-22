@@ -9,6 +9,9 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 from config import WEEKEND_SYMBOLS, SYNTHETIC_SYMBOLS
+from logging_setup import setup_logger
+
+logger = setup_logger("MarketUtils")
 
 def is_good_time_to_trade(symbol):
     """Checks if current time is within safe trading hours and days."""
@@ -61,13 +64,14 @@ def calculate_lot_size(symbol, entry_price, stop_loss_price, balance, risk_perce
         # Clamp to broker limits
         lot_size = max(info.volume_min, min(info.volume_max, lot_size))
         
-        # Round to step
+        # Floor to step (never round up - prevents overexposure)
         step = info.volume_step
-        lot_size = round(lot_size / step) * step
+        import math
+        lot_size = math.floor(lot_size / step) * step
 
         return float(lot_size)
     except Exception as e:
-        print(f"Error calculating lot size: {e}")
+        logger.error(f"Error calculating lot size: {e}")
         return 0.01
 
 def get_macro_trend(symbol):

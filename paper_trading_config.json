@@ -1,0 +1,47 @@
+{
+  "mode": "PAPER",
+  "account": {
+    "type": "demo",
+    "broker": "Deriv",
+    "initial_balance": 10000.0,
+    "currency": "USD"
+  },
+  "risk": {
+    "max_risk_per_trade_pct": 0.5,
+    "max_open_trades": 3,
+    "max_daily_loss_pct": 2.0,
+    "max_drawdown_pct": 5.0
+  },
+  "symbols": [
+    "Volatility 75 Index",
+    "Volatility 50 Index",
+    "Boom 500 Index",
+    "Crash 500 Index",
+    "EURUSD",
+    "GBPUSD"
+  ],
+  "sessions": {
+    "active": [
+      "LONDON",
+      "NEW_YORK",
+      "TOKYO"
+    ],
+    "paper_trading_only": true
+  },
+  "confidence": {
+    "optimizer_enabled": true,
+    "min_trades_for_adjustment": 10,
+    "adjustment_interval_hours": 6
+  },
+  "notifications": {
+    "telegram_enabled": true,
+    "notify_on_trade": true,
+    "notify_on_error": true,
+    "daily_summary": true
+  },
+  "safety": {
+    "require_confirmation": false,
+    "max_slippage_pips": 2,
+    "spread_limit": 20
+  }
+}

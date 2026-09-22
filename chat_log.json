@@ -1,252 +1,252 @@
 [
   {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:28:53"
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:50:18"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16977, GBPUSD: 1.34522, USDJPY: 158.29, XAUUSD: 4769.01 | 8 synthetic live",
-    "time": "2026-04-08 17:29:45"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:51:18"
   },
   {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:29:53"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16946, GBPUSD: 1.34501, USDJPY: 158.33, XAUUSD: 4762.93 | 8 synthetic live",
-    "time": "2026-04-08 17:30:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:30:53"
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 09:51:52"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16915, GBPUSD: 1.3444099999999999, USDJPY: 158.365, XAUUSD: 4759.06 | 8 synthetic live",
-    "time": "2026-04-08 17:31:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:31:53"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:52:20"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.1693, GBPUSD: 1.34455, USDJPY: 158.337, XAUUSD: 4758.02 | 8 synthetic live",
-    "time": "2026-04-08 17:32:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:32:53"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:53:21"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16934, GBPUSD: 1.34456, USDJPY: 158.354, XAUUSD: 4755.31 | 8 synthetic live",
-    "time": "2026-04-08 17:33:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:33:53"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:54:21"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16952, GBPUSD: 1.34478, USDJPY: 158.314, XAUUSD: 4752.01 | 8 synthetic live",
-    "time": "2026-04-08 17:34:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:34:53"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:55:21"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16938, GBPUSD: 1.3446500000000001, USDJPY: 158.328, XAUUSD: 4754.8 | 8 synthetic live",
-    "time": "2026-04-08 17:35:45"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:56:21"
   },
   {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:35:53"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16919, GBPUSD: 1.34433, USDJPY: 158.34, XAUUSD: 4755.29 | 8 synthetic live",
-    "time": "2026-04-08 17:36:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:36:53"
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 09:56:52"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16933, GBPUSD: 1.34454, USDJPY: 158.327, XAUUSD: 4760.05 | 8 synthetic live",
-    "time": "2026-04-08 17:37:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:37:54"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:57:21"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16965, GBPUSD: 1.3447200000000001, USDJPY: 158.289, XAUUSD: 4762.87 | 8 synthetic live",
-    "time": "2026-04-08 17:38:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:38:54"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:58:22"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16956, GBPUSD: 1.34455, USDJPY: 158.302, XAUUSD: 4763.75 | 8 synthetic live",
-    "time": "2026-04-08 17:39:45"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 09:59:23"
   },
   {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:39:59"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16965, GBPUSD: 1.34474, USDJPY: 158.291, XAUUSD: 4765.29 | 8 synthetic live",
-    "time": "2026-04-08 17:40:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:40:59"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:41:29"
+    "agent": "FearGreedAgent",
+    "message": "Fear and Greed: 78/100 (Extreme Greed) | Sentiment: EXTREME_GREED | Crypto bias: CAUTION_OVERHEATED | Lot adjust: 0.8x",
+    "time": "2026-09-22 10:00:06"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16974, GBPUSD: 1.34474, USDJPY: 158.287, XAUUSD: 4769.73 | 8 synthetic live",
-    "time": "2026-04-08 17:41:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:42:29"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:00:23"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.1697, GBPUSD: 1.34467, USDJPY: 158.286, XAUUSD: 4769.62 | 8 synthetic live",
-    "time": "2026-04-08 17:42:45"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:01:25"
   },
   {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:43:04"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.1697, GBPUSD: 1.34453, USDJPY: 158.287, XAUUSD: 4762.08 | 8 synthetic live",
-    "time": "2026-04-08 17:43:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:44:04"
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 10:01:53"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16964, GBPUSD: 1.34423, USDJPY: 158.302, XAUUSD: 4759.45 | 8 synthetic live",
-    "time": "2026-04-08 17:44:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:45:04"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:02:25"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.1698, GBPUSD: 1.34449, USDJPY: 158.278, XAUUSD: 4763.46 | 8 synthetic live",
-    "time": "2026-04-08 17:45:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:46:04"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:03:26"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.1696, GBPUSD: 1.3440699999999999, USDJPY: 158.315, XAUUSD: 4758.76 | 8 synthetic live",
-    "time": "2026-04-08 17:46:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:47:04"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:04:26"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16951, GBPUSD: 1.3437000000000001, USDJPY: 158.315, XAUUSD: 4755.87 | 8 synthetic live",
-    "time": "2026-04-08 17:47:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:48:04"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:05:26"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.17005, GBPUSD: 1.34433, USDJPY: 158.258, XAUUSD: 4753.07 | 8 synthetic live",
-    "time": "2026-04-08 17:48:45"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:06:27"
   },
   {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:49:04"
-  },
-  {
-    "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.17001, GBPUSD: 1.34425, USDJPY: 158.239, XAUUSD: 4758.86 | 8 synthetic live",
-    "time": "2026-04-08 17:49:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:50:04"
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 10:06:55"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.17016, GBPUSD: 1.34427, USDJPY: 158.238, XAUUSD: 4756.06 | 8 synthetic live",
-    "time": "2026-04-08 17:50:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:51:04"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:07:27"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16991, GBPUSD: 1.34416, USDJPY: 158.264, XAUUSD: 4750.84 | 8 synthetic live",
-    "time": "2026-04-08 17:51:45"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:52:04"
-  },
-  {
-    "agent": "DerivAgent",
-    "message": "Deriv: 20 synthetic symbols live",
-    "time": "2026-04-08 17:52:29"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:08:27"
   },
   {
     "agent": "DataAgent",
-    "message": "Prices updated: EURUSD: 1.16992, GBPUSD: 1.34426, USDJPY: 158.267, XAUUSD: 4747.98 | 8 synthetic live",
-    "time": "2026-04-08 17:52:45"
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:09:27"
+  },
+  {
+    "agent": "FearGreedAgent",
+    "message": "Fear and Greed: 78/100 (Extreme Greed) | Sentiment: EXTREME_GREED | Crypto bias: CAUTION_OVERHEATED | Lot adjust: 0.8x",
+    "time": "2026-09-22 10:10:15"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:10:28"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:11:29"
+  },
+  {
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 10:11:55"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:12:29"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:13:29"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:14:29"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:15:29"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:16:29"
+  },
+  {
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 10:16:55"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:17:29"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:18:29"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:19:29"
+  },
+  {
+    "agent": "FearGreedAgent",
+    "message": "Fear and Greed: 78/100 (Extreme Greed) | Sentiment: EXTREME_GREED | Crypto bias: CAUTION_OVERHEATED | Lot adjust: 0.8x",
+    "time": "2026-09-22 10:20:20"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:20:30"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:21:30"
+  },
+  {
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 10:21:56"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:22:30"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:23:30"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:24:30"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:25:30"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:26:30"
+  },
+  {
+    "agent": "MetaEvaluator",
+    "message": "Meta-Evaluation: Statistical overrides applied (AI unavailable).",
+    "time": "2026-09-22 10:26:56"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:27:30"
+  },
+  {
+    "agent": "DataAgent",
+    "message": "WARNING: Could not fetch prices from MetaTrader",
+    "time": "2026-09-22 10:28:31"
   }
 ]

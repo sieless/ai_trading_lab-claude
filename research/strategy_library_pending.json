@@ -1,0 +1,1557 @@
+[
+  {
+    "repo_name": "OpenByteInc/QuantDinger",
+    "url": "https://github.com/OpenByteInc/QuantDinger",
+    "stars": 9890,
+    "description": "AI quantitative trading platform for crypto, stocks, and forex with backtesting, live trading, market data, and multi-agent research.vibe-trading ,trading-agents,ai-trader,ai-trading",
+    "language": "Python",
+    "topics": [
+      "quantitative-finance",
+      "quant",
+      "trade",
+      "python",
+      "fintech",
+      "agent",
+      "forex",
+      "alpaca",
+      "binance",
+      "backtesting",
+      "stocks",
+      "finance",
+      "crypto",
+      "exchange",
+      "saas",
+      "coinbase",
+      "strategy",
+      "mcp-server",
+      "ai",
+      "trading-toolkit"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "long",
+      "signal",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:16.683132",
+    "status": "pending"
+  },
+  {
+    "repo_name": "Lumiwealth/lumibot",
+    "url": "https://github.com/Lumiwealth/lumibot",
+    "stars": 1830,
+    "description": "Backtestable AI trading agents and Python algorithmic trading strategies for stocks, options, crypto, futures, forex, SEC filings, FRED macro data, and real brokers.",
+    "language": "Python",
+    "topics": [
+      "broker",
+      "alpaca",
+      "trading-bot",
+      "finance",
+      "algorithmic-trading",
+      "backtesting",
+      "quantitative-finance",
+      "forex",
+      "ai-agents",
+      "crypto-trading",
+      "fred",
+      "futures-trading",
+      "interactive-brokers",
+      "llm-agents",
+      "multi-agent",
+      "options-trading",
+      "python",
+      "sec-filings",
+      "stocks",
+      "technical-analysis"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "long",
+      "position",
+      "sell",
+      "short",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:24.022556",
+    "status": "pending"
+  },
+  {
+    "repo_name": "santoshlite/Wizardry",
+    "url": "https://github.com/santoshlite/Wizardry",
+    "stars": 50,
+    "description": "\ud83d\udcab Wizardry is an open-source CLI for building powerful algorithmic trading strategies \u4ea4\u6613\u6846\u67b6",
+    "language": "Python",
+    "topics": [
+      "python",
+      "finance",
+      "algorithms",
+      "trading-strategies",
+      "trading-algorithms",
+      "quantconnect",
+      "lean-engine",
+      "wizardry",
+      "stocks",
+      "cryptocurrency",
+      "forex",
+      "options",
+      "futures",
+      "trading",
+      "trading-platform",
+      "algorithmic-trading",
+      "algorithmic-trading-strategies",
+      "algorithmic-trading-engine",
+      "algotrading",
+      "algo-trading"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "position",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:28.919582",
+    "status": "pending"
+  },
+  {
+    "repo_name": "igormoondev/forex-meta-trader-trading-bot",
+    "url": "https://github.com/igormoondev/forex-meta-trader-trading-bot",
+    "stars": 24,
+    "description": "A Python trading bot that implements a Trend Following Strategy using Moving Average crossovers for FOREX (MetaTrader 5).",
+    "language": "Python",
+    "topics": [
+      "bot",
+      "forex",
+      "forex-trading",
+      "metatrader",
+      "metatrader5",
+      "trading-bot"
+    ],
+    "indicators": [
+      "ema"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "long",
+      "position",
+      "sell",
+      "short",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:31.780887",
+    "status": "pending"
+  },
+  {
+    "repo_name": "chrisnov-it/quantumbotx",
+    "url": "https://github.com/chrisnov-it/quantumbotx",
+    "stars": 20,
+    "description": "AI-powered modular trading bot built with Python & Flask.   Supports MetaTrader 5 with backtesting, strategy testing, and a modern web dashboard.",
+    "language": "Python",
+    "topics": [
+      "algorithmic-trading",
+      "backtesting",
+      "backtesting-trading-strategies",
+      "cryptocurrency",
+      "flask",
+      "flask-application",
+      "forex",
+      "metatrader5",
+      "python",
+      "trading-bot",
+      "webapp"
+    ],
+    "indicators": [
+      "atr",
+      "ichimoku",
+      "rsi"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:34.440662",
+    "status": "pending"
+  },
+  {
+    "repo_name": "ashikscreativemath-commits/Paldo-ALM",
+    "url": "https://github.com/ashikscreativemath-commits/Paldo-ALM",
+    "stars": 18,
+    "description": "\ud83e\udde0 Build adaptive algorithmic trading bots using machine learning and custom logic for MetaTrader 5 scalping and swing strategies.",
+    "language": "Python",
+    "topics": [
+      "ai",
+      "alm",
+      "automation",
+      "btc",
+      "eth",
+      "ethereum",
+      "forex",
+      "forex-bot",
+      "forex-market",
+      "forex-prediction",
+      "forex-trading",
+      "python",
+      "trading",
+      "trading-algorithms",
+      "trading-automation",
+      "trading-strategy",
+      "xagusd",
+      "xauusd"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "stop.?loss",
+      "strategy",
+      "take.?profit"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:38.591568",
+    "status": "pending"
+  },
+  {
+    "repo_name": "VoxHash/ForexSmartBot",
+    "url": "https://github.com/VoxHash/ForexSmartBot",
+    "stars": 17,
+    "description": "A professional, modular forex trading bot with advanced risk management, multiple strategies, portfolio mode, and comprehensive backtesting capabilities.",
+    "language": "Python",
+    "topics": [
+      "algorithmic-trading",
+      "forex-trading",
+      "python",
+      "trading-bot",
+      "backtesting",
+      "forex",
+      "portfolio-management",
+      "pyqt6",
+      "risk-management",
+      "trading-strategies",
+      "financial",
+      "investment",
+      "machine-learning",
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "real-time-monitoring",
+      "real-time-trading",
+      "yfinance"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:41.263758",
+    "status": "pending"
+  },
+  {
+    "repo_name": "NadirAliOfficial/-MT5-LSTM-Trading-Bot-GBPUSD-",
+    "url": "https://github.com/NadirAliOfficial/-MT5-LSTM-Trading-Bot-GBPUSD-",
+    "stars": 15,
+    "description": "A complete trading automation framework using MetaTrader 5, LSTM Neural Networks, and Python. The bot detects engulfing candlestick patterns, combines volume and pivot-based signals, and trades GBPUSD using a risk-managed strategy with trailing stop-loss, partial take-profit, and live execution support.",
+    "language": "Python",
+    "topics": [
+      "algorithmic-trading",
+      "forex",
+      "gbpusd",
+      "lstm",
+      "machine-learning",
+      "metatrader5",
+      "neural-network",
+      "python",
+      "trading-bot"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "stop.?loss",
+      "strategy",
+      "take.?profit",
+      "trailing"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:43.729363",
+    "status": "pending"
+  },
+  {
+    "repo_name": "ilahuerta-IA/tradingsystem",
+    "url": "https://github.com/ilahuerta-IA/tradingsystem",
+    "stars": 13,
+    "description": "Modular backtesting framework for algorithmic trading using Backtrader. Features a 4-phase state machine strategy, JPY pair P&L correction (ERIS logic), and professional reporting. Educational resource for learning systematic trading.",
+    "language": "Python",
+    "topics": [
+      "algorithmic-trading",
+      "backtesting",
+      "backtrader",
+      "financial-analysis",
+      "forex",
+      "python",
+      "quantitative-finance",
+      "risk-management",
+      "trading-strategies"
+    ],
+    "indicators": [
+      "atr",
+      "ema"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "exit",
+      "position",
+      "signal",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:46.743911",
+    "status": "pending"
+  },
+  {
+    "repo_name": "freqtrade/freqtrade",
+    "url": "https://github.com/freqtrade/freqtrade",
+    "stars": 52532,
+    "description": "Free, open source crypto trading bot",
+    "language": "Python",
+    "topics": [
+      "python",
+      "cryptocurrencies",
+      "trading-bot",
+      "telegram-bot",
+      "bitcoin",
+      "trade",
+      "cryptocurrency",
+      "algorithmic-trading",
+      "freqtrade"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "exit",
+      "long",
+      "sell",
+      "short",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:50.987735",
+    "status": "pending"
+  },
+  {
+    "repo_name": "ccxt/ccxt",
+    "url": "https://github.com/ccxt/ccxt",
+    "stars": 43369,
+    "description": "A unified trading API with more than 100 crypto exchanges and prediction markets in JavaScript / TypeScript / Python / C# / PHP / Go / Java ",
+    "language": "Python",
+    "topics": [
+      "altcoin",
+      "api",
+      "arbitrage",
+      "bitcoin",
+      "bot",
+      "cryptocurrency",
+      "crypto",
+      "ethereum",
+      "exchange",
+      "invest",
+      "library",
+      "strategy",
+      "trading",
+      "btc",
+      "eth",
+      "trade",
+      "market-data",
+      "cryptocurrencies",
+      "memecoin"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "sell",
+      "strategy",
+      "trailing",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:53.954556",
+    "status": "pending"
+  },
+  {
+    "repo_name": "ccxt/binance-trade-bot",
+    "url": "https://github.com/ccxt/binance-trade-bot",
+    "stars": 8710,
+    "description": "Automated cryptocurrency trading bot",
+    "language": "Python",
+    "topics": [],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "sell",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:29:58.162420",
+    "status": "pending"
+  },
+  {
+    "repo_name": "freqtrade/freqtrade-strategies",
+    "url": "https://github.com/freqtrade/freqtrade-strategies",
+    "stars": 5314,
+    "description": "Free trading strategies for Freqtrade bot",
+    "language": "Python",
+    "topics": [
+      "freqtrade-strategies",
+      "bitcoin",
+      "cryptocurrency",
+      "trading-bot",
+      "trading-strategies",
+      "trading"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "sell",
+      "stop.?loss",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:00.664497",
+    "status": "pending"
+  },
+  {
+    "repo_name": "asavinov/intelligent-trading-bot",
+    "url": "https://github.com/asavinov/intelligent-trading-bot",
+    "stars": 1824,
+    "description": "Intelligent Trading Bot: Automatically generating signals and trading based on machine learning and feature engineering",
+    "language": "Python",
+    "topics": [
+      "bitcoin",
+      "machine-learning",
+      "artificial-intelligence",
+      "feature-engineering",
+      "crypto",
+      "trading",
+      "algorithmic-trading",
+      "crypto-trading",
+      "trading-bots",
+      "cryptocurrency"
+    ],
+    "indicators": [
+      "sma"
+    ],
+    "strategy_elements": [
+      "entry",
+      "sell",
+      "signal",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:10.316058",
+    "status": "pending"
+  },
+  {
+    "repo_name": "CyberPunkMetalHead/Binance-News-Sentiment-Bot",
+    "url": "https://github.com/CyberPunkMetalHead/Binance-News-Sentiment-Bot",
+    "stars": 1647,
+    "description": "This is a fully functioning Binance trading bot that takes into account the news sentiment for the top 100 crypto feeds. If you like this project consider donating though the Brave browser to allow me to continuously improve the script.",
+    "language": "Python",
+    "topics": [
+      "binance-api",
+      "binance",
+      "cryptocurrency",
+      "trading",
+      "trading-bot"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:12.810414",
+    "status": "pending"
+  },
+  {
+    "repo_name": "ivopetiz/algotrading",
+    "url": "https://github.com/ivopetiz/algotrading",
+    "stars": 1636,
+    "description": "Algorithmic trading framework for cryptocurrencies.",
+    "language": "Python",
+    "topics": [
+      "crypto",
+      "cryptocurrency",
+      "cryptocurrencies",
+      "cryptocurrency-exchanges",
+      "algorithmic-trading",
+      "algotrading",
+      "framework",
+      "hft",
+      "hft-trading",
+      "bot",
+      "backtest",
+      "backtesting-trading-strategies",
+      "realtime",
+      "trading",
+      "trading-bot",
+      "trading-algorithms",
+      "trading-simulator",
+      "trading-api",
+      "high-frequency-trading",
+      "crypto-algotrading"
+    ],
+    "indicators": [
+      "bollinger_bands",
+      "sma"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "exit",
+      "sell",
+      "stop.?loss",
+      "strategy",
+      "trailing",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:15.446806",
+    "status": "pending"
+  },
+  {
+    "repo_name": "Roibal/Cryptocurrency-Trading-Bots-Python-Beginner-Advance",
+    "url": "https://github.com/Roibal/Cryptocurrency-Trading-Bots-Python-Beginner-Advance",
+    "stars": 1438,
+    "description": "Crypto Trading Bots in Python - Triangular Arbitrage, Beginner & Advanced Cryptocurrency Trading Bots Written in Python",
+    "language": "Python",
+    "topics": [
+      "crypto-bot-trading",
+      "cryptocurrency-trading-bots",
+      "binance-trading-bot",
+      "bitcoin-trading-bots",
+      "python-binance",
+      "algo",
+      "trading-bot",
+      "trading-strategies",
+      "trading-algorithms",
+      "cryptocurrency",
+      "crypto-trading-strategies",
+      "crypto-trading-algorithms"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:18.373573",
+    "status": "pending"
+  },
+  {
+    "repo_name": "ricequant/rqalpha",
+    "url": "https://github.com/ricequant/rqalpha",
+    "stars": 6600,
+    "description": "A extendable, replaceable Python algorithmic backtest && trading framework supporting multiple securities",
+    "language": "Python",
+    "topics": [
+      "quant",
+      "python",
+      "backtest",
+      "finance",
+      "ricequant",
+      "ta-lib",
+      "rqalpha",
+      "trading",
+      "stock",
+      "futures"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:23.014796",
+    "status": "pending"
+  },
+  {
+    "repo_name": "goldspanlabs/optopsy",
+    "url": "https://github.com/goldspanlabs/optopsy",
+    "stars": 1423,
+    "description": "A nimble options research and backtesting library for Python",
+    "language": "Python",
+    "topics": [
+      "options-spreads",
+      "options-strategies",
+      "trade-options",
+      "options",
+      "trading",
+      "options-trading",
+      "options-framework",
+      "option-pricing",
+      "option-chain",
+      "algorithmic",
+      "algorithmic-trading",
+      "algorithmic-trading-engine",
+      "algorithmic-trading-library",
+      "backtesting-trading-strategies",
+      "backtest",
+      "backtesting-frameworks",
+      "backtesting",
+      "option-strategies",
+      "dataframe"
+    ],
+    "indicators": [
+      "atr",
+      "bollinger_bands",
+      "ema",
+      "macd",
+      "rsi"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "exit",
+      "long",
+      "position",
+      "signal",
+      "stop.?loss",
+      "strategy",
+      "take.?profit"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:25.619450",
+    "status": "pending"
+  },
+  {
+    "repo_name": "coding-kitties/investing-algorithm-framework",
+    "url": "https://github.com/coding-kitties/investing-algorithm-framework",
+    "stars": 1422,
+    "description": "Framework for quantitative trading. Complete framework for development, backtesting, and deploying automated trading algorithms and trading bots.",
+    "language": "Python",
+    "topics": [
+      "trading-bot",
+      "cryptocurrency",
+      "algorithmic-trading",
+      "trade",
+      "python",
+      "trading",
+      "trading-strategies",
+      "backtesting",
+      "backtesting-trading-strategies",
+      "trading-bots",
+      "quantitative",
+      "quantitative-analysis",
+      "quantitative-finance",
+      "quantitative-trading"
+    ],
+    "indicators": [
+      "ema",
+      "macd",
+      "rsi"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "exit",
+      "position",
+      "sell",
+      "short",
+      "signal",
+      "stop.?loss",
+      "strategy",
+      "take.?profit",
+      "trailing",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:28.312669",
+    "status": "pending"
+  },
+  {
+    "repo_name": "whchien/ai-trader",
+    "url": "https://github.com/whchien/ai-trader",
+    "stars": 890,
+    "description": "Backtrader-powered backtesting framework for algorithmic trading, featuring 20+ strategies, multi-market support, CLI tools, and an integrated MCP server for professional traders.",
+    "language": "Python",
+    "topics": [
+      "ai",
+      "algorithmic-trading",
+      "backtrader",
+      "portfolio-management",
+      "stock-price-prediction",
+      "trading",
+      "ai-agents",
+      "cli",
+      "mcp",
+      "mcp-server",
+      "quantitative-finance"
+    ],
+    "indicators": [
+      "sma"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "exit",
+      "position",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:30.925202",
+    "status": "pending"
+  },
+  {
+    "repo_name": "ryantcullen/stock-bot",
+    "url": "https://github.com/ryantcullen/stock-bot",
+    "stars": 308,
+    "description": "An open-source Python backtesting engine for designing and evaluating daily stock trading algorithms against real historical market data.",
+    "language": "Python",
+    "topics": [
+      "finance",
+      "trading-algorithms",
+      "stock-market",
+      "quantitative-finance",
+      "open-source"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "exit",
+      "position",
+      "sell",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:33.405905",
+    "status": "pending"
+  },
+  {
+    "repo_name": "philipodonnell/paperbroker",
+    "url": "https://github.com/philipodonnell/paperbroker",
+    "stars": 280,
+    "description": "An open source simulated options brokerage and UI for paper trading, algorithmic interfaces and backtesting.",
+    "language": "Python",
+    "topics": [
+      "options-trading",
+      "stock-trading",
+      "stock-market",
+      "algorithmic-trading",
+      "paper-trading",
+      "brokerage-operation",
+      "algorithm"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "long",
+      "position",
+      "sell",
+      "short",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:35.874676",
+    "status": "pending"
+  },
+  {
+    "repo_name": "philippe-ostiguy/PyBacktesting",
+    "url": "https://github.com/philippe-ostiguy/PyBacktesting",
+    "stars": 176,
+    "description": "\ud83d\ude80  Optimizing the Elliott Wave Theory using genetic algorithms to forecast the financial markets. ",
+    "language": "Python",
+    "topics": [
+      "python",
+      "machine-learning",
+      "data-science",
+      "data-analytics",
+      "trading",
+      "genetic-algorithm",
+      "artificial-intelligence",
+      "backtesting-trading-strategies",
+      "backtest",
+      "regression-analysis",
+      "fibonacci-retracements"
+    ],
+    "indicators": [
+      "elliott_wave",
+      "fibonacci"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "exit",
+      "sell",
+      "signal",
+      "stop.?loss",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:38.574101",
+    "status": "pending"
+  },
+  {
+    "repo_name": "algotrading-lab/ai-algotrading-agent",
+    "url": "https://github.com/algotrading-lab/ai-algotrading-agent",
+    "stars": 115,
+    "description": "AI algorithmic trading toolkit with backtest, simulation modes. ai algo trading agent",
+    "language": "Python",
+    "topics": [
+      "ai-agent",
+      "ai-algo",
+      "ai-trading-agent",
+      "algo-trading",
+      "trading-agent",
+      "ai-algo-trading"
+    ],
+    "indicators": [
+      "bollinger_bands",
+      "sma"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "exit",
+      "stop.?loss",
+      "strategy",
+      "trailing"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:41.100209",
+    "status": "pending"
+  },
+  {
+    "repo_name": "squidKid-deluxe/QTradeX-Algo-Trading-SDK",
+    "url": "https://github.com/squidKid-deluxe/QTradeX-Algo-Trading-SDK",
+    "stars": 83,
+    "description": "AI-powered SDK featuring algorithmic trading, backtesting, deployment on 100+ exchanges, and multiple optimization engines.",
+    "language": "Python",
+    "topics": [
+      "ai",
+      "algorithmic-trading",
+      "crypto",
+      "machine-learning",
+      "python",
+      "trading-platform",
+      "backtesting",
+      "backtesting-engine",
+      "ccxt",
+      "crypto-trading-bot",
+      "data-science",
+      "quant",
+      "quantitative-trading",
+      "sdk",
+      "ta-lib",
+      "technical-analysis",
+      "trading-bot",
+      "trading-strategy",
+      "strategy-optimization"
+    ],
+    "indicators": [
+      "ema"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "sell",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:43.622188",
+    "status": "pending"
+  },
+  {
+    "repo_name": "paperswithbacktest/pwb-toolbox",
+    "url": "https://github.com/paperswithbacktest/pwb-toolbox",
+    "stars": 68,
+    "description": "The toolbox for developing systematic trading strategies. It includes datasets and strategy ideas to assist in developing and backtesting trading algorithms.",
+    "language": "Python",
+    "topics": [
+      "algotrading",
+      "finance",
+      "machine-learning",
+      "quant",
+      "quantitative-finance",
+      "trading",
+      "trading-bot",
+      "trading-strategies",
+      "algorithmic-trading",
+      "alpha",
+      "arbitrage-bot",
+      "historical-data",
+      "quantitative-trading",
+      "trading-algorithms"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "signal",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:30:46.575252",
+    "status": "pending"
+  },
+  {
+    "repo_name": "TreborNamor/TradingView-Machine-Learning-GUI",
+    "url": "https://github.com/TreborNamor/TradingView-Machine-Learning-GUI",
+    "stars": 967,
+    "description": "HyperView is a terminal-first TradingView strategy lab for downloading market data, backtesting Python strategies with Pine-like behavior, and optimizing SL/TP parameters.",
+    "language": "Python",
+    "topics": [
+      "python",
+      "tradingview",
+      "algorithmic-trading",
+      "backtesting",
+      "cli",
+      "hyperparameter-optimization",
+      "hyperparameter-tuning",
+      "market-data",
+      "optuna",
+      "quantitative-finance",
+      "ta-lib",
+      "trading-strategy",
+      "websocket"
+    ],
+    "indicators": [
+      "adx",
+      "atr",
+      "ema",
+      "macd",
+      "obv",
+      "rsi",
+      "sma",
+      "stochastic",
+      "vwap"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "exit",
+      "long",
+      "position",
+      "short",
+      "signal",
+      "stop.?loss",
+      "strategy",
+      "take.?profit"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:01.922354",
+    "status": "pending"
+  },
+  {
+    "repo_name": "saeed349/Microservices-Based-Algorithmic-Trading-System",
+    "url": "https://github.com/saeed349/Microservices-Based-Algorithmic-Trading-System",
+    "stars": 539,
+    "description": "MBATS is a docker based platform for developing, testing and deploying Algorthmic Trading strategies with a focus on Machine Learning based algorithms.",
+    "language": "Python",
+    "topics": [],
+    "indicators": [
+      "rsi",
+      "stochastic"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "position",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:06.481532",
+    "status": "pending"
+  },
+  {
+    "repo_name": "jmrichardson/tuneta",
+    "url": "https://github.com/jmrichardson/tuneta",
+    "stars": 462,
+    "description": "Intelligently optimizes technical indicators and optionally selects the least intercorrelated for use in machine learning models",
+    "language": "Python",
+    "topics": [
+      "technical-analysis",
+      "hyperparameter-optimization",
+      "machine-learning",
+      "technical-indicators",
+      "optuna",
+      "finance",
+      "optimize",
+      "trading",
+      "stocks",
+      "stock-market",
+      "trading-systems",
+      "tune",
+      "correlation",
+      "pareto-front"
+    ],
+    "indicators": [
+      "macd",
+      "rsi",
+      "sma"
+    ],
+    "strategy_elements": [
+      "long",
+      "short"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:09.565076",
+    "status": "pending"
+  },
+  {
+    "repo_name": "hackobi/AI-Scalpel-Trading-Bot",
+    "url": "https://github.com/hackobi/AI-Scalpel-Trading-Bot",
+    "stars": 450,
+    "description": "A python bot that lets you trade in most crypto exchanges and allows you to optimize your strategies with machine learning.",
+    "language": "Python",
+    "topics": [],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "exit",
+      "position",
+      "sell",
+      "stop.?loss",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:12.113438",
+    "status": "pending"
+  },
+  {
+    "repo_name": "AdeelMufti/CryptoBot",
+    "url": "https://github.com/AdeelMufti/CryptoBot",
+    "stars": 395,
+    "description": "High(ish) frequency trading bot for cryptocurrencies, using Machine Learning for future price predictions",
+    "language": "Python",
+    "topics": [],
+    "indicators": [],
+    "strategy_elements": [
+      "position",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:16.806054",
+    "status": "pending"
+  },
+  {
+    "repo_name": "gsyyysg/StockFormer",
+    "url": "https://github.com/gsyyysg/StockFormer",
+    "stars": 353,
+    "description": "PyTorch implementation for Paper \"StockFormer: Learning Hybrid Trading Machines with Predictive Coding\". ",
+    "language": "Python",
+    "topics": [],
+    "indicators": [],
+    "strategy_elements": [
+      "long",
+      "short"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:19.232759",
+    "status": "pending"
+  },
+  {
+    "repo_name": "hzjken/HFT-price-prediction",
+    "url": "https://github.com/hzjken/HFT-price-prediction",
+    "stars": 188,
+    "description": "A project of using machine learning model (tree-based) to predict short-term instrument price up or down in high frequency trading. ",
+    "language": "Python",
+    "topics": [
+      "high-frequency-trading",
+      "hft",
+      "price-prediction",
+      "machine-learning",
+      "light-gbm",
+      "random-forest"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "short"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:25.329308",
+    "status": "pending"
+  },
+  {
+    "repo_name": "0xemmkty/QuantMuse",
+    "url": "https://github.com/0xemmkty/QuantMuse",
+    "stars": 2804,
+    "description": "A comprehensive quantitative trading system with AI-powered analysis, real-time data processing, and advanced risk management",
+    "language": "Python",
+    "topics": [
+      "machine-learning",
+      "python",
+      "quantitative-trading"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "position",
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:35.064826",
+    "status": "pending"
+  },
+  {
+    "repo_name": "akfamily/akquant",
+    "url": "https://github.com/akfamily/akquant",
+    "stars": 1825,
+    "description": "AKQuant is a high-performance quantitative research and trading framework built on Rust and Python! \u5f00\u6e90\u91cf\u5316\u56de\u6d4b\u6846\u67b6",
+    "language": "Python",
+    "topics": [
+      "quant",
+      "akshare",
+      "backtest",
+      "finance"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "acktest",
+      "entry",
+      "sell",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:37.760621",
+    "status": "pending"
+  },
+  {
+    "repo_name": "Ceruleanacg/Personae",
+    "url": "https://github.com/Ceruleanacg/Personae",
+    "stars": 1407,
+    "description": "\ud83d\udcc8 Personae is a repo of implements and environment of Deep Reinforcement Learning & Supervised Learning for Quantitative Trading.",
+    "language": "Python",
+    "topics": [
+      "reinforcement-learning",
+      "supervised-learning",
+      "stock-data",
+      "trading",
+      "paper",
+      "stock",
+      "time-series-prediction",
+      "stock-price-prediction"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "short"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:42.103076",
+    "status": "pending"
+  },
+  {
+    "repo_name": "FinHackCN/finhack",
+    "url": "https://github.com/FinHackCN/finhack",
+    "stars": 1064,
+    "description": "FinHack\u00ae\uff0c\u4e00\u4e2a\u6613\u4e8e\u62d3\u5c55\u7684\u91cf\u5316\u91d1\u878d\u6846\u67b6\uff0c\u5b83\u5728\u5f53\u524d\u7248\u672c\u4e2d\u96c6\u6210\u4e86\u6570\u636e\u91c7\u96c6\u3001\u56e0\u5b50\u8ba1\u7b97\u3001\u56e0\u5b50\u6316\u6398\u3001\u56e0\u5b50\u5206\u6790\u3001\u673a\u5668\u5b66\u4e60\u3001\u7b56\u7565\u7f16\u5199\u3001\u91cf\u5316\u56de\u6d4b\u3001\u5b9e\u76d8\u63a5\u5165\u7b49\u5168\u6d41\u7a0b\u7684\u91cf\u5316\u6295\u7814\u5de5\u4f5c\u3002",
+    "language": "Python",
+    "topics": [
+      "investment",
+      "quant",
+      "quantitative",
+      "quantitative-finance",
+      "trading"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:48.169256",
+    "status": "pending"
+  },
+  {
+    "repo_name": "PyPatel/Options-Trading-Strategies-in-Python",
+    "url": "https://github.com/PyPatel/Options-Trading-Strategies-in-Python",
+    "stars": 1046,
+    "description": "Developing Options Trading Strategies using Technical Indicators and Quantitative Methods",
+    "language": "Python",
+    "topics": [
+      "options-trading",
+      "quantitative-finance",
+      "quantitative-trading",
+      "indicators",
+      "machine-learning",
+      "machine-learning-algorithms",
+      "python",
+      "python3",
+      "quantitative",
+      "quantitative-investment",
+      "quantitative-strategies",
+      "options-trading-strategies",
+      "technical-indicators"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:51.134598",
+    "status": "pending"
+  },
+  {
+    "repo_name": "quarkfin/qf-lib",
+    "url": "https://github.com/quarkfin/qf-lib",
+    "stars": 949,
+    "description": "Modular Python library that provides an advanced event driven backtester and a set of high quality tools for quantitative finance. Integrated with various data vendors and brokers, supports Crypto, Stocks and Futures.",
+    "language": "Python",
+    "topics": [
+      "python",
+      "finance",
+      "quantitative-finance",
+      "backtesting",
+      "backtesting-trading-strategies",
+      "trading-simulator",
+      "backtesting-frameworks",
+      "trading-strategies",
+      "quant",
+      "investment-analysis",
+      "trading"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:55.455918",
+    "status": "pending"
+  },
+  {
+    "repo_name": "51bitquant/howtrader",
+    "url": "https://github.com/51bitquant/howtrader",
+    "stars": 943,
+    "description": "Howtrader: A crypto quant framework for developing, backtesting, and executing your own trading strategies. Seamlessly integrates with TradingView and other third-party signals. Simply send a post request to automate trading and order placement. Supports Binance and Okex exchanges.",
+    "language": "Python",
+    "topics": [
+      "51bitquant",
+      "vnpy",
+      "cryptocurrency",
+      "bitcoin",
+      "eth",
+      "quantitative",
+      "algo",
+      "trading",
+      "python",
+      "trader",
+      "quant",
+      "binance",
+      "binance-trader",
+      "binance-api",
+      "binance-bot",
+      "tradingview",
+      "tradingview-alert",
+      "tradingview-webhooks",
+      "okx-exchange",
+      "okx-v5"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "exit",
+      "position",
+      "strategy",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:31:58.263009",
+    "status": "pending"
+  },
+  {
+    "repo_name": "SII-WANGZJ/Polymarket_data",
+    "url": "https://github.com/SII-WANGZJ/Polymarket_data",
+    "stars": 725,
+    "description": "A comprehensive dataset of 1.1 billion trading records from Polymarket, processed into multiple analysis-ready formats. Features cleaned data, unified token perspectives, and user-level transformations \u2014 ready for market research, behavioral studies, and quantitative analysis.",
+    "language": "Python",
+    "topics": [],
+    "indicators": [],
+    "strategy_elements": [
+      "exit",
+      "long",
+      "position",
+      "sell",
+      "short",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:00.923406",
+    "status": "pending"
+  },
+  {
+    "repo_name": "VarunS2002/Python-NSE-Option-Chain-Analyzer",
+    "url": "https://github.com/VarunS2002/Python-NSE-Option-Chain-Analyzer",
+    "stars": 642,
+    "description": "The NSE has a website which displays the option chain in near real-time. This program retrieves this data from the NSE site and then generates useful analysis of the Option Chain for the specified Index or Stock. It also continuously refreshes the Option Chain and visually displays the trend in various indicators useful for Technical Analysis.",
+    "language": "Python",
+    "topics": [
+      "option-chain",
+      "nse",
+      "strike-price",
+      "python",
+      "script",
+      "program",
+      "web-scrapping",
+      "nifty",
+      "app",
+      "options",
+      "equity",
+      "analysis",
+      "derivatives",
+      "sameer",
+      "dharaskar"
+    ],
+    "indicators": [],
+    "strategy_elements": [
+      "entry",
+      "exit",
+      "signal"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:07.275838",
+    "status": "pending"
+  },
+  {
+    "repo_name": "jrmeier/fast-trade",
+    "url": "https://github.com/jrmeier/fast-trade",
+    "stars": 575,
+    "description": "low code backtesting library utilizing pandas and technical analysis indicators",
+    "language": "Python",
+    "topics": [
+      "finance",
+      "technical-analysis",
+      "technical-indicators",
+      "backtesting",
+      "charting-library",
+      "cryptocurrency",
+      "algotrading"
+    ],
+    "indicators": [
+      "rsi",
+      "sma"
+    ],
+    "strategy_elements": [
+      "acktest",
+      "exit",
+      "position",
+      "short",
+      "signal",
+      "stop.?loss",
+      "strategy",
+      "trailing"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:10.048896",
+    "status": "pending"
+  },
+  {
+    "repo_name": "nardew/talipp",
+    "url": "https://github.com/nardew/talipp",
+    "stars": 532,
+    "description": "talipp - incremental technical analysis library for python",
+    "language": "Python",
+    "topics": [
+      "indicators",
+      "technical-analysis",
+      "incremental",
+      "python",
+      "finance",
+      "crypto"
+    ],
+    "indicators": [
+      "adx",
+      "atr",
+      "bollinger_bands",
+      "ema",
+      "ichimoku",
+      "macd",
+      "obv",
+      "parabolic_sar",
+      "rsi",
+      "sma",
+      "stochastic",
+      "vwap"
+    ],
+    "strategy_elements": [],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:13.219931",
+    "status": "pending"
+  },
+  {
+    "repo_name": "arkochhar/Technical-Indicators",
+    "url": "https://github.com/arkochhar/Technical-Indicators",
+    "stars": 472,
+    "description": "Technical Indicators used in Stock Market Analysis",
+    "language": "Python",
+    "topics": [],
+    "indicators": [
+      "atr",
+      "bollinger_bands",
+      "ema",
+      "ichimoku",
+      "macd",
+      "rsi",
+      "sma"
+    ],
+    "strategy_elements": [],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:15.749216",
+    "status": "pending"
+  },
+  {
+    "repo_name": "akurgat/automating-technical-analysis",
+    "url": "https://github.com/akurgat/automating-technical-analysis",
+    "stars": 440,
+    "description": "Using data analytics alongside popular trading strategies and indicators, to identify best trading actions based solely on the price action.",
+    "language": "Python",
+    "topics": [
+      "cryptocurrency",
+      "deep-learning",
+      "futures",
+      "heroku",
+      "plotly",
+      "stock-analysis",
+      "streamlit",
+      "technical-analysis",
+      "tensorflow",
+      "time-series-analysis",
+      "trading",
+      "trading-algorithms",
+      "transformer",
+      "algorithmic-trading",
+      "data-analysis",
+      "python",
+      "autoencoder",
+      "binance",
+      "yahoo-finance",
+      "restful-api"
+    ],
+    "indicators": [
+      "stochastic"
+    ],
+    "strategy_elements": [
+      "position",
+      "sell",
+      "uy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:18.225458",
+    "status": "pending"
+  },
+  {
+    "repo_name": "xgboosted/pandas-ta-classic",
+    "url": "https://github.com/xgboosted/pandas-ta-classic",
+    "stars": 398,
+    "description": "Technical Analysis Indicators - Pandas TA Classic is an easy to use Python 3 Pandas Extension with 250+ Indicators and Candlestick Patterns",
+    "language": "Python",
+    "topics": [],
+    "indicators": [
+      "atr",
+      "bollinger_bands",
+      "ema",
+      "macd",
+      "obv",
+      "rsi",
+      "sma"
+    ],
+    "strategy_elements": [
+      "strategy"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:20.761685",
+    "status": "pending"
+  },
+  {
+    "repo_name": "TulipCharts/tulipy",
+    "url": "https://github.com/TulipCharts/tulipy",
+    "stars": 376,
+    "description": "[NOT ACTIVELY MAINTAINED] Tulipy - Financial Technical Analysis Indicator Library (Python bindings for Tulip Charts)",
+    "language": "Python",
+    "topics": [],
+    "indicators": [
+      "bollinger_bands",
+      "sma"
+    ],
+    "strategy_elements": [],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:23.392796",
+    "status": "pending"
+  },
+  {
+    "repo_name": "QuantMLResearch/AI-Kline",
+    "url": "https://github.com/QuantMLResearch/AI-Kline",
+    "stars": 336,
+    "description": "Python-based stock analysis tool that combines traditional technical analysis with AI prediction capabilities.  Providing comprehensive stock analysis and forecasting using K-line charts, technical indicators, financial data, and news data. With CMD/WEB/MCP supported.",
+    "language": "Python",
+    "topics": [],
+    "indicators": [
+      "macd",
+      "rsi"
+    ],
+    "strategy_elements": [],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:25.849452",
+    "status": "pending"
+  },
+  {
+    "repo_name": "mr-easy/streaming_indicators",
+    "url": "https://github.com/mr-easy/streaming_indicators",
+    "stars": 152,
+    "description": "A python library for computing technical analysis indicators on streaming data.",
+    "language": "Python",
+    "topics": [
+      "algotrading",
+      "technical-analysis",
+      "trading",
+      "heikin-ashi",
+      "indicators",
+      "renko",
+      "indicator",
+      "supertrend",
+      "quantitative-finance",
+      "halftrend",
+      "cwa2sigma",
+      "vwap"
+    ],
+    "indicators": [
+      "atr",
+      "bollinger_bands",
+      "ema",
+      "heikin_ashi",
+      "rsi",
+      "sma",
+      "vwap"
+    ],
+    "strategy_elements": [],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:30.189729",
+    "status": "pending"
+  },
+  {
+    "repo_name": "aarigs/pandas-ta",
+    "url": "https://github.com/aarigs/pandas-ta",
+    "stars": 125,
+    "description": "An easy to use Python 3 Pandas Extension with 70+Technical Analysis Indicators",
+    "language": "Python",
+    "topics": [],
+    "indicators": [
+      "adx",
+      "atr",
+      "ema",
+      "ichimoku",
+      "macd",
+      "obv",
+      "rsi",
+      "sma",
+      "vwap"
+    ],
+    "strategy_elements": [
+      "signal"
+    ],
+    "readme_scanned": true,
+    "crawled_at": "2026-07-22T12:32:32.663652",
+    "status": "pending"
+  }
+]

@@ -1,0 +1,15 @@
+config.py
+__pycache__/
+*.lock
+*.log
+.env
+.env.*
+.venv/
+venv/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+logs/
+backups/
+node_modules/
